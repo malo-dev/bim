@@ -185,7 +185,7 @@ export default function ProductsScreen() {
         {isFetching && items.length === 0 ? (
           <View style={{ flex: 1, alignItems: "center", justifyContent: "center" }}>
             <ActivityIndicator size="large" color={C.primary} />
-            <Text style={{ fontFamily: "NexaLight", color: C.textMut, marginTop: 12, fontSize: 13 }}>
+            <Text style={{ fontFamily: "LatoLight", color: C.textMut, marginTop: 12, fontSize: 13 }}>
               Chargement des produits…
             </Text>
           </View>
@@ -201,10 +201,10 @@ export default function ProductsScreen() {
             ListEmptyComponent={
               <View style={{ alignItems: "center", paddingTop: 60 }}>
                 <NoData />
-                <Text style={{ fontFamily: "NexaBold", color: C.text, marginTop: 12, fontSize: 15 }}>
+                <Text style={{ fontFamily: "LatoBold", color: C.text, marginTop: 12, fontSize: 15 }}>
                   Aucun produit trouvé
                 </Text>
-                <Text style={{ fontFamily: "NexaLight", color: C.textMut, marginTop: 4, fontSize: 13, textAlign: "center", paddingHorizontal: 32 }}>
+                <Text style={{ fontFamily: "LatoLight", color: C.textMut, marginTop: 4, fontSize: 13, textAlign: "center", paddingHorizontal: 32 }}>
                   Essayez une autre recherche.
                 </Text>
               </View>
@@ -232,10 +232,10 @@ function mkS(C: typeof LIGHT) { return StyleSheet.create({
   topBar:      { flexDirection: "row", alignItems: "center", paddingHorizontal: 16, paddingTop: 8, paddingBottom: 10, gap: 12 },
   backBtn:     { width: 40, height: 40, borderRadius: 20, backgroundColor: C.surface, alignItems: "center", justifyContent: "center" },
   titleBlock:  { flex: 1 },
-  title:       { fontFamily: "NexaBold", fontSize: 19, color: C.text },
-  subtitle:    { fontFamily: "NexaLight", fontSize: 12, color: C.textMut, marginTop: 2 },
+  title:       { fontFamily: "LatoBold", fontSize: 19, color: C.text },
+  subtitle:    { fontFamily: "LatoLight", fontSize: 12, color: C.textMut, marginTop: 2 },
   searchWrap:  { flexDirection: "row", alignItems: "center", marginHorizontal: 16, marginBottom: 12, backgroundColor: C.surface, borderRadius: 16, paddingHorizontal: 14, paddingVertical: 11, gap: 8 },
-  searchInput: { flex: 1, fontFamily: "NexaLight", fontSize: 14, color: C.text },
+  searchInput: { flex: 1, fontFamily: "LatoLight", fontSize: 14, color: C.text },
   list:        { paddingHorizontal: 16, paddingBottom: 32, paddingTop: 16 },
 }); }
 
@@ -252,18 +252,18 @@ function mkC(C: typeof LIGHT) { return StyleSheet.create({
   },
   img: { width: "100%", height: "100%" },
   info: { flex: 1, minWidth: 0, justifyContent: "space-between", gap: 10, height: 88, paddingVertical: 1 },
-  name:    { fontFamily: "NexaBold", fontSize: 15, color: C.text, marginTop: 2 },
-  company: { fontFamily: "NexaBold", fontSize: 10, color: C.primary, letterSpacing: 0.6, textTransform: "uppercase" },
-  priceLabel: { fontFamily: "NexaLight", fontSize: 10, color: C.textMut },
-  origPrice:  { fontFamily: "NexaLight", fontSize: 11, color: C.textMut, textDecorationLine: "line-through" },
-  price:      { fontFamily: "NexaBold", fontSize: 14, color: C.text, marginTop: 1 },
-  priceEC:    { fontFamily: "NexaBold", fontSize: 11, color: C.primary },
+  name:    { fontFamily: "LatoBold", fontSize: 15, color: C.text, marginTop: 2 },
+  company: { fontFamily: "LatoBold", fontSize: 10, color: C.primary, letterSpacing: 0.6, textTransform: "uppercase" },
+  priceLabel: { fontFamily: "LatoLight", fontSize: 10, color: C.textMut },
+  origPrice:  { fontFamily: "LatoLight", fontSize: 11, color: C.textMut, textDecorationLine: "line-through" },
+  price:      { fontFamily: "LatoBold", fontSize: 14, color: C.text, marginTop: 1 },
+  priceEC:    { fontFamily: "LatoBold", fontSize: 11, color: C.primary },
   orderBtn: {
     flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 6,
     backgroundColor: C.primary, borderRadius: 12,
     paddingHorizontal: 14, paddingVertical: 9,
   },
-  orderBtnText: { fontFamily: "NexaBold", fontSize: 12, color: "#fff" },
+  orderBtnText: { fontFamily: "LatoBold", fontSize: 12, color: "#fff" },
   discBadge:    { position: "absolute", top: 4, left: 4, backgroundColor: C.green, borderRadius: 8, paddingHorizontal: 6, paddingVertical: 2, zIndex: 1 },
-  discBadgeText:{ fontFamily: "NexaBold", fontSize: 9, color: C.white },
+  discBadgeText:{ fontFamily: "LatoBold", fontSize: 9, color: C.white },
 }); }

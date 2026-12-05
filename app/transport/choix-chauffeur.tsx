@@ -167,12 +167,12 @@ function mkS(C: typeof LIGHT) { return StyleSheet.create({
   screen: { flex: 1, backgroundColor: C.bg },
   topBar: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", paddingHorizontal: 20, paddingVertical: 12 },
   iconBtn: { width: 38, height: 38, borderRadius: 19, backgroundColor: C.iconBtnBg, alignItems: "center", justifyContent: "center", borderWidth: 1, borderColor: C.iconBtnBord },
-  title: { fontFamily: "NexaBold", fontSize: 16, color: C.text },
+  title: { fontFamily: "LatoBold", fontSize: 16, color: C.text },
 
   center: { flex: 1, alignItems: "center", justifyContent: "center", gap: 12, paddingHorizontal: 30 },
-  emptyText: { fontFamily: "NexaLight", fontSize: 13, color: C.textMut, textAlign: "center" },
+  emptyText: { fontFamily: "LatoLight", fontSize: 13, color: C.textMut, textAlign: "center" },
   retryBtn: { backgroundColor: C.primary, borderRadius: 14, paddingHorizontal: 20, paddingVertical: 10 },
-  retryText: { fontFamily: "NexaBold", fontSize: 13, color: "#fff" },
+  retryText: { fontFamily: "LatoBold", fontSize: 13, color: "#fff" },
 
   driverRow: {
     flexDirection: "row", alignItems: "center", gap: 12, padding: 14,
@@ -180,7 +180,7 @@ function mkS(C: typeof LIGHT) { return StyleSheet.create({
   },
   driverRowActive: { borderColor: C.primary },
   avatarWrap: { width: 44, height: 44, borderRadius: 22, backgroundColor: C.canvas, alignItems: "center", justifyContent: "center" },
-  driverName: { fontFamily: "NexaBold", fontSize: 14, color: C.text },
-  driverMeta: { fontFamily: "NexaLight", fontSize: 11.5, color: C.textMut },
-  waitingLabel: { fontFamily: "NexaLight", fontSize: 9, color: C.primary },
+  driverName: { fontFamily: "LatoBold", fontSize: 14, color: C.text },
+  driverMeta: { fontFamily: "LatoLight", fontSize: 11.5, color: C.textMut },
+  waitingLabel: { fontFamily: "LatoLight", fontSize: 9, color: C.primary },
 }); }

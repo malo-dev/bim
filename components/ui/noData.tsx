@@ -149,7 +149,7 @@ const styles = StyleSheet.create({
 
   title: {
     fontSize: 21,
-    fontFamily: "NexaLight",
+    fontFamily: "LatoLight",
     textAlign: "center",
     marginBottom: 10,
     letterSpacing: 0.2,
@@ -157,7 +157,7 @@ const styles = StyleSheet.create({
 
   subtitle: {
     fontSize: 14,
-    fontFamily: "NexaLight",
+    fontFamily: "LatoLight",
     textAlign: "center",
     lineHeight: 22,
     marginBottom: 32,
@@ -179,7 +179,7 @@ const styles = StyleSheet.create({
   buttonText: {
     color: "white",
     fontSize: 14,
-    fontFamily: "NexaLight",
+    fontFamily: "LatoLight",
     letterSpacing: 0.3,
   },
 });

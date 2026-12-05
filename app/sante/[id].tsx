@@ -309,23 +309,23 @@ function mkS(C: typeof LIGHT) { return StyleSheet.create({
   topBar:     { flexDirection: "row", alignItems: "center", justifyContent: "space-between", paddingHorizontal: 20, paddingVertical: 12 },
   iconBtn:    { width: 40, height: 40, borderRadius: 20, backgroundColor: C.iconBtnBg, alignItems: "center", justifyContent: "center" },
   iconBtnRel: { width: 40, height: 40, borderRadius: 20, alignItems: "center", justifyContent: "center" },
-  topTitle:   { fontFamily: "NexaBold", fontSize: 20, color: C.primary, letterSpacing: -0.3 },
+  topTitle:   { fontFamily: "LatoBold", fontSize: 20, color: C.primary, letterSpacing: -0.3 },
   badge:      { position: "absolute", top: 2, right: 2, minWidth: 16, height: 16, borderRadius: 8, backgroundColor: C.error, alignItems: "center", justifyContent: "center", paddingHorizontal: 3 },
-  badgeText:  { fontFamily: "NexaBold", fontSize: 9, color: C.white },
+  badgeText:  { fontFamily: "LatoBold", fontSize: 9, color: C.white },
 
   searchWrap:    { paddingHorizontal: 20, paddingTop: 16 },
   searchBox:     { flexDirection: "row", alignItems: "center", gap: 10, backgroundColor: C.surface, borderRadius: 18, paddingHorizontal: 14, height: 50, borderWidth: 1, borderColor: C.border },
-  searchInput:   { flex: 1, fontFamily: "NexaLight", fontSize: 14, color: C.text },
+  searchInput:   { flex: 1, fontFamily: "LatoLight", fontSize: 14, color: C.text },
 
   chips:         { paddingHorizontal: 20, paddingTop: 14, paddingBottom: 4, gap: 10 },
   chip:          { paddingHorizontal: 20, paddingVertical: 9, borderRadius: 99, backgroundColor: C.surface },
   chipActive:    { backgroundColor: C.blue, shadowColor: C.blue, shadowOpacity: 0.28, shadowRadius: 10, shadowOffset: { width: 0, height: 4 }, elevation: 4 },
-  chipText:      { fontFamily: "NexaBold", fontSize: 12, color: C.textSec },
+  chipText:      { fontFamily: "LatoBold", fontSize: 12, color: C.textSec },
   chipTextActive:{ color: C.white },
 
   countRow: { flexDirection: "row", alignItems: "center", gap: 10, paddingHorizontal: 20, paddingTop: 18, paddingBottom: 10 },
   countBar: { width: 4, height: 18, borderRadius: 2, backgroundColor: C.blue },
-  countText:{ fontFamily: "NexaBold", fontSize: 11, color: C.textMut, letterSpacing: 0.8 },
+  countText:{ fontFamily: "LatoBold", fontSize: 11, color: C.textMut, letterSpacing: 0.8 },
 
   list: { paddingHorizontal: 20, paddingBottom: 80 },
 }); }
@@ -337,24 +337,24 @@ function mkPc(C: typeof LIGHT) { return StyleSheet.create({
 
   badgeIcon:    { position: "absolute", top: 14, left: 14, width: 48, height: 48, borderRadius: 16, backgroundColor: "rgba(255,255,255,0.30)", alignItems: "center", justifyContent: "center", borderWidth: 1, borderColor: "rgba(255,255,255,0.45)" },
   badgeCat:     { position: "absolute", top: 14, right: 14, flexDirection: "row", alignItems: "center", gap: 6, backgroundColor: "rgba(255,255,255,0.82)", borderRadius: 14, paddingHorizontal: 12, paddingVertical: 7, borderWidth: 1, borderColor: "rgba(255,255,255,0.50)" },
-  badgeCatText: { fontFamily: "NexaBold", fontSize: 12, color: "#1A1C1C" },
+  badgeCatText: { fontFamily: "LatoBold", fontSize: 12, color: "#1A1C1C" },
 
   priceWrap:  { position: "absolute", bottom: 14, left: 14, flexDirection: "row", alignItems: "baseline", gap: 8, backgroundColor: "rgba(255,255,255,0.82)", borderRadius: 22, paddingHorizontal: 18, paddingVertical: 10, borderWidth: 1, borderColor: "rgba(255,255,255,0.28)" },
-  priceValue: { fontFamily: "NexaBold", fontSize: 24, color: C.primary },
-  priceCur:   { fontFamily: "NexaLight", fontSize: 13, color: "#434657" },
+  priceValue: { fontFamily: "LatoBold", fontSize: 24, color: C.primary },
+  priceCur:   { fontFamily: "LatoLight", fontSize: 13, color: "#434657" },
 
   content: { padding: 24 },
-  name:    { fontFamily: "NexaBold", fontSize: 20, color: C.primary, marginBottom: 8 },
-  desc:    { fontFamily: "NexaLight", fontSize: 14, color: C.textSec, lineHeight: 21, marginBottom: 20 },
+  name:    { fontFamily: "LatoBold", fontSize: 20, color: C.primary, marginBottom: 8 },
+  desc:    { fontFamily: "LatoLight", fontSize: 14, color: C.textSec, lineHeight: 21, marginBottom: 20 },
 
   footer:      { flexDirection: "row", alignItems: "center", justifyContent: "space-between", borderTopWidth: 1, borderTopColor: C.footBord, paddingTop: 18 },
   tags:        { flexDirection: "row", gap: 8, flexWrap: "wrap", flex: 1, marginRight: 12 },
   tag:         { flexDirection: "row", alignItems: "center", gap: 4, backgroundColor: C.tagBg, borderRadius: 10, paddingHorizontal: 10, paddingVertical: 5 },
   tagGold:     { backgroundColor: C.tagGoldBg },
-  tagText:     { fontFamily: "NexaBold", fontSize: 10, color: C.primary, letterSpacing: 0.5 },
+  tagText:     { fontFamily: "LatoBold", fontSize: 10, color: C.primary, letterSpacing: 0.5 },
   tagTextGold: { color: C.tagGoldTxt },
 
   btnWrap: { borderRadius: 18, overflow: "hidden", elevation: 4, shadowColor: C.primary, shadowOpacity: 0.25, shadowRadius: 10, shadowOffset: { width: 0, height: 4 } },
   btn:     { flexDirection: "row", alignItems: "center", gap: 10, paddingHorizontal: 28, paddingVertical: 13 },
-  btnText: { fontFamily: "NexaBold", fontSize: 13, color: C.white },
+  btnText: { fontFamily: "LatoBold", fontSize: 13, color: C.white },
 }); }

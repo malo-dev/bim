@@ -417,7 +417,7 @@ function mkS(C: typeof LIGHT) { return StyleSheet.create({
   safeBar:  { backgroundColor: C.safeBarBg, borderBottomWidth: 1, borderBottomColor: C.safeBarBord },
   topBar:   { flexDirection: "row", alignItems: "center", justifyContent: "space-between", paddingHorizontal: 24, paddingVertical: 14 },
   iconBtn:  { width: 40, height: 40, borderRadius: 20, alignItems: "center", justifyContent: "center" },
-  topTitle: { fontFamily: "NexaBold", fontSize: 22, color: C.primary, letterSpacing: -0.3 },
+  topTitle: { fontFamily: "LatoBold", fontSize: 22, color: C.primary, letterSpacing: -0.3 },
   topRight: { flexDirection: "row", alignItems: "center", gap: 12 },
   avatar:   { width: 40, height: 40, borderRadius: 20, overflow: "hidden", borderWidth: 2, borderColor: C.white, elevation: 3, shadowColor: "#000", shadowOpacity: 0.10, shadowRadius: 6, shadowOffset: { width: 0, height: 2 } },
   avatarImg:{ width: "100%", height: "100%" },
@@ -425,16 +425,16 @@ function mkS(C: typeof LIGHT) { return StyleSheet.create({
   hero:            { height: SCREEN_W * 9 / 16, borderRadius: 32, overflow: "hidden", marginHorizontal: 20, marginTop: 12, marginBottom: 4 },
   heroBottom:      { position: "absolute", bottom: 0, left: 0, right: 0, padding: 16 },
   heroSearch:      { flexDirection: "row", alignItems: "center", gap: 10, backgroundColor: "rgba(255,255,255,0.90)", borderRadius: 20, paddingHorizontal: 16, height: 52, elevation: 4, shadowColor: "#000", shadowOpacity: 0.08, shadowRadius: 12, shadowOffset: { width: 0, height: 4 } },
-  heroSearchInput: { flex: 1, fontFamily: "NexaLight", fontSize: 14, color: "#1A1C1C" },
+  heroSearchInput: { flex: 1, fontFamily: "LatoLight", fontSize: 14, color: "#1A1C1C" },
 
   statsSection:    { paddingHorizontal: 20, paddingTop: 24, paddingBottom: 8 },
   statsTitleRow:   { flexDirection: "row", alignItems: "center", justifyContent: "space-between", marginBottom: 16 },
-  statsTitle:      { fontFamily: "NexaBold", fontSize: 20, color: C.text },
+  statsTitle:      { fontFamily: "LatoBold", fontSize: 20, color: C.text },
 
   periodContainer: { flexDirection: "row", backgroundColor: C.surface, borderRadius: 99, padding: 4 },
   periodPill:      { paddingHorizontal: 14, paddingVertical: 7, borderRadius: 99 },
   periodPillActive:{ backgroundColor: C.periodPill, elevation: 2, shadowColor: "#000", shadowOpacity: 0.06, shadowRadius: 4, shadowOffset: { width: 0, height: 1 } },
-  periodText:      { fontFamily: "NexaBold", fontSize: 11, color: C.textMut },
+  periodText:      { fontFamily: "LatoBold", fontSize: 11, color: C.textMut },
   periodTextActive:{ color: C.primary },
 
   cardsRow: { flexDirection: "row", gap: 14 },
@@ -452,17 +452,17 @@ function mkS(C: typeof LIGHT) { return StyleSheet.create({
   statIcon1:   { width: 40, height: 40, borderRadius: 14, backgroundColor: "rgba(221,225,255,0.30)", alignItems: "center", justifyContent: "center" },
   statIcon2:   { width: 40, height: 40, borderRadius: 14, backgroundColor: "rgba(0,53,197,0.10)", alignItems: "center", justifyContent: "center" },
   trendRow:    { flexDirection: "row", alignItems: "center", gap: 3 },
-  trendText:   { fontFamily: "NexaBold", fontSize: 11, color: "#10B981" },
-  statPeriod:  { fontFamily: "NexaLight", fontSize: 10, color: C.textMut },
-  statLabel:   { fontFamily: "NexaBold", fontSize: 9, color: C.textMut, textTransform: "uppercase", letterSpacing: 0.8, marginBottom: 3 },
+  trendText:   { fontFamily: "LatoBold", fontSize: 11, color: "#10B981" },
+  statPeriod:  { fontFamily: "LatoLight", fontSize: 10, color: C.textMut },
+  statLabel:   { fontFamily: "LatoBold", fontSize: 9, color: C.textMut, textTransform: "uppercase", letterSpacing: 0.8, marginBottom: 3 },
   statValueRow:{ flexDirection: "row", alignItems: "baseline" },
-  statValue:   { fontFamily: "NexaBold", fontSize: 28, color: C.text },
-  statUnit:    { fontFamily: "NexaLight", fontSize: 14, color: C.textSec },
+  statValue:   { fontFamily: "LatoBold", fontSize: 28, color: C.text },
+  statUnit:    { fontFamily: "LatoLight", fontSize: 14, color: C.textSec },
 
   prodHeader: { flexDirection: "row", alignItems: "center", gap: 8, paddingHorizontal: 20, paddingTop: 24, paddingBottom: 12 },
   prodBar:    { width: 6, height: 24, borderRadius: 3, backgroundColor: C.primary },
-  prodTitle:  { fontFamily: "NexaBold", fontSize: 20, color: C.text, flex: 1 },
-  prodCount:  { fontFamily: "NexaLight", fontSize: 12, color: C.textMut },
+  prodTitle:  { fontFamily: "LatoBold", fontSize: 20, color: C.text, flex: 1 },
+  prodCount:  { fontFamily: "LatoLight", fontSize: 12, color: C.textMut },
 
   columnWrapper: { gap: 16, paddingHorizontal: 20 },
   listContent:   { paddingBottom: 120 },
@@ -475,7 +475,7 @@ function mkS(C: typeof LIGHT) { return StyleSheet.create({
   navItem:      { flex: 1, alignItems: "center", gap: 3 },
   navCenter:    { flex: 1, alignItems: "center", marginTop: -30 },
   navCenterBtn: { width: 56, height: 56, borderRadius: 28, backgroundColor: C.blue, alignItems: "center", justifyContent: "center", elevation: 8, shadowColor: C.blue, shadowOpacity: 0.30, shadowRadius: 12, shadowOffset: { width: 0, height: 4 } },
-  navLabel:     { fontFamily: "NexaLight", fontSize: 10, color: C.textMut },
+  navLabel:     { fontFamily: "LatoLight", fontSize: 10, color: C.textMut },
 }); }
 
 /* ─── CARD STYLES ────────────────────────────────────────────────────── */
@@ -493,24 +493,24 @@ function mkGc(C: typeof LIGHT) { return StyleSheet.create({
   image:     { width: "100%", height: "100%" },
 
   gazBadge:     { position: "absolute", top: 16, right: 16, backgroundColor: "rgba(255,255,255,0.80)", borderRadius: 99, paddingHorizontal: 12, paddingVertical: 5, elevation: 2, shadowColor: "#000", shadowOpacity: 0.05, shadowRadius: 4, shadowOffset: { width: 0, height: 1 } },
-  gazBadgeText: { fontFamily: "NexaBold", fontSize: 11, color: "#434657" },
+  gazBadgeText: { fontFamily: "LatoBold", fontSize: 11, color: "#434657" },
 
   priceBadge: { position: "absolute", bottom: 16, left: 16, flexDirection: "row", alignItems: "baseline", backgroundColor: "rgba(0,53,197,0.90)", borderRadius: 18, paddingHorizontal: 14, paddingVertical: 8, borderWidth: 1, borderColor: "rgba(255,255,255,0.20)", elevation: 4, shadowColor: C.primary, shadowOpacity: 0.25, shadowRadius: 8, shadowOffset: { width: 0, height: 4 } },
-  priceValue: { fontFamily: "NexaBold", fontSize: 15, color: "#FFFFFF" },
-  priceCur:   { fontFamily: "NexaLight", fontSize: 10, color: "rgba(255,255,255,0.75)" },
+  priceValue: { fontFamily: "LatoBold", fontSize: 15, color: "#FFFFFF" },
+  priceCur:   { fontFamily: "LatoLight", fontSize: 10, color: "rgba(255,255,255,0.75)" },
 
   content: { padding: 20, backgroundColor: C.contentBg },
 
   nameRow:    { flexDirection: "row", alignItems: "flex-start", justifyContent: "space-between", marginBottom: 6, gap: 6 },
-  name:       { fontFamily: "NexaBold", fontSize: 15, color: C.text, flex: 1 },
+  name:       { fontFamily: "LatoBold", fontSize: 15, color: C.text, flex: 1 },
   availBadge: { flexDirection: "row", alignItems: "center", gap: 5, backgroundColor: "#F0FDF4", borderRadius: 99, paddingHorizontal: 8, paddingVertical: 4 },
   availDot:   { width: 6, height: 6, borderRadius: 3, backgroundColor: "#22C55E" },
-  availText:  { fontFamily: "NexaBold", fontSize: 9, color: "#16A34A", textTransform: "uppercase", letterSpacing: 0.4 },
+  availText:  { fontFamily: "LatoBold", fontSize: 9, color: "#16A34A", textTransform: "uppercase", letterSpacing: 0.4 },
 
-  desc: { fontFamily: "NexaLight", fontSize: 12, color: C.textSec, lineHeight: 17, marginBottom: 16 },
+  desc: { fontFamily: "LatoLight", fontSize: 12, color: C.textSec, lineHeight: 17, marginBottom: 16 },
 
   btnRow:    { flexDirection: "row", gap: 10, alignItems: "center" },
   voirBtn:   { flex: 1, flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 8, backgroundColor: C.primary, borderRadius: 18, paddingVertical: 13 },
-  voirText:  { fontFamily: "NexaBold", fontSize: 13, color: "#FFFFFF" },
+  voirText:  { fontFamily: "LatoBold", fontSize: 13, color: "#FFFFFF" },
   basketBtn: { width: 52, height: 52, borderRadius: 18, borderWidth: 1, borderColor: C.border, alignItems: "center", justifyContent: "center" },
 }); }

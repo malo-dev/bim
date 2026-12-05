@@ -302,8 +302,8 @@ const s = StyleSheet.create({
   iconBtn:    { width: 40, height: 40, borderRadius: 20, backgroundColor: "rgba(255,255,255,0.15)", alignItems: "center", justifyContent: "center" },
   titleWrap:  { flexDirection: "row", alignItems: "center", gap: 8, flex: 1, justifyContent: "center" },
   titleBadge: { width: 28, height: 28, borderRadius: 9, backgroundColor: "rgba(255,215,0,0.22)", alignItems: "center", justifyContent: "center" },
-  headerTitle: { color: C.white, fontSize: 14, fontFamily: "NexaLight", letterSpacing: 2, fontWeight: "700" },
-  headerSub:   { color: "rgba(255,255,255,0.65)", fontFamily: "NexaLight", fontSize: 12, paddingHorizontal: 20, marginTop: 6 },
+  headerTitle: { color: C.white, fontSize: 14, fontFamily: "LatoLight", letterSpacing: 2, fontWeight: "700" },
+  headerSub:   { color: "rgba(255,255,255,0.65)", fontFamily: "LatoLight", fontSize: 12, paddingHorizontal: 20, marginTop: 6 },
 
   /* Filtres */
   filterWrapper: { paddingVertical: 10 },
@@ -316,13 +316,13 @@ const s = StyleSheet.create({
     shadowColor: "#000", shadowOpacity: 0.06, shadowRadius: 4, shadowOffset: { width: 0, height: 1 },
   },
   filterDot:  { width: 6, height: 6, borderRadius: 3, backgroundColor: C.white },
-  filterText: { fontFamily: "NexaLight", fontSize: 13, fontWeight: "600" },
+  filterText: { fontFamily: "LatoLight", fontSize: 13, fontWeight: "600" },
 
   /* Empty */
   emptyIconWrap: { width: 72, height: 72, borderRadius: 24, alignItems: "center", justifyContent: "center" },
-  emptyTitle: { fontFamily: "NexaLight", fontSize: 16, fontWeight: "700" },
-  emptySub:   { fontFamily: "NexaLight", fontSize: 13, textAlign: "center", lineHeight: 20 },
-  loadingText: { fontFamily: "NexaLight", fontSize: 13 },
+  emptyTitle: { fontFamily: "LatoLight", fontSize: 16, fontWeight: "700" },
+  emptySub:   { fontFamily: "LatoLight", fontSize: 13, textAlign: "center", lineHeight: 20 },
+  loadingText: { fontFamily: "LatoLight", fontSize: 13 },
 
   /* List */
   list: { padding: 14, paddingBottom: 30 },
@@ -338,20 +338,20 @@ const oc = StyleSheet.create({
   body:   { flex: 1, padding: 14 },
 
   row:        { flexDirection: "row", alignItems: "flex-start", marginBottom: 10 },
-  orderNum:   { fontFamily: "NexaLight", fontSize: 13, fontWeight: "700", letterSpacing: 0.3 },
-  date:       { fontFamily: "NexaLight", fontSize: 11, marginTop: 3 },
+  orderNum:   { fontFamily: "LatoLight", fontSize: 13, fontWeight: "700", letterSpacing: 0.3 },
+  date:       { fontFamily: "LatoLight", fontSize: 11, marginTop: 3 },
   statusChip: { flexDirection: "row", alignItems: "center", gap: 5, borderRadius: 12, paddingHorizontal: 9, paddingVertical: 5 },
-  statusText: { fontFamily: "NexaLight", fontSize: 11, fontWeight: "700" },
+  statusText: { fontFamily: "LatoLight", fontSize: 11, fontWeight: "700" },
 
   itemsBox:  { borderTopWidth: 1, paddingTop: 8, marginBottom: 10, gap: 6 },
   itemRow:   { flexDirection: "row", alignItems: "center", gap: 8 },
   itemDot:   { width: 5, height: 5, borderRadius: 2.5 },
-  itemName:  { flex: 1, fontFamily: "NexaLight", fontSize: 12, fontWeight: "600" },
-  itemQty:   { fontFamily: "NexaLight", fontSize: 12 },
-  more:      { fontFamily: "NexaLight", fontSize: 11, marginTop: 2, paddingLeft: 13 },
+  itemName:  { flex: 1, fontFamily: "LatoLight", fontSize: 12, fontWeight: "600" },
+  itemQty:   { fontFamily: "LatoLight", fontSize: 12 },
+  more:      { fontFamily: "LatoLight", fontSize: 11, marginTop: 2, paddingLeft: 13 },
 
   footer:    { flexDirection: "row", alignItems: "center", marginTop: 2 },
-  totalVal:  { fontFamily: "NexaLight", fontSize: 15, fontWeight: "700", flex: 1 },
+  totalVal:  { fontFamily: "LatoLight", fontSize: 15, fontWeight: "700", flex: 1 },
   trackBtn:  { flexDirection: "row", alignItems: "center", gap: 3, borderRadius: 10, paddingHorizontal: 10, paddingVertical: 5 },
-  trackText: { fontFamily: "NexaLight", fontSize: 12, fontWeight: "700" },
+  trackText: { fontFamily: "LatoLight", fontSize: 12, fontWeight: "700" },
 });

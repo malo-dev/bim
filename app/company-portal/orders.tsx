@@ -275,10 +275,10 @@ const s = StyleSheet.create({
 
   header: { flexDirection: "row", alignItems: "center", paddingHorizontal: 14, paddingVertical: 12, gap: 10 },
   backBtn: { width: 36, height: 36, borderRadius: 18, backgroundColor: "rgba(255,255,255,0.15)", justifyContent: "center", alignItems: "center" },
-  headerTitle: { color: C.white, fontFamily: "NexaLight", fontSize: 15, fontWeight: "700" },
-  headerSub:   { color: "rgba(255,255,255,0.65)", fontFamily: "NexaLight", fontSize: 11 },
+  headerTitle: { color: C.white, fontFamily: "LatoLight", fontSize: 15, fontWeight: "700" },
+  headerSub:   { color: "rgba(255,255,255,0.65)", fontFamily: "LatoLight", fontSize: 11 },
   pendingBadge: { backgroundColor: C.gold, borderRadius: 10, paddingHorizontal: 8, paddingVertical: 3 },
-  pendingText:  { color: C.text, fontFamily: "NexaLight", fontSize: 11, fontWeight: "700" },
+  pendingText:  { color: C.text, fontFamily: "LatoLight", fontSize: 11, fontWeight: "700" },
   refreshBtn:   { padding: 8 },
 
   filterList: { paddingHorizontal: 14, paddingVertical: 10, gap: 8 },
@@ -287,10 +287,10 @@ const s = StyleSheet.create({
     backgroundColor: "rgba(3,83,204,0.08)", borderWidth: 1, borderColor: "rgba(3,83,204,0.12)",
   },
   filterTabActive:  { backgroundColor: C.primary, borderColor: C.primary },
-  filterText:       { fontFamily: "NexaLight", fontSize: 12, color: C.muted },
+  filterText:       { fontFamily: "LatoLight", fontSize: 12, color: C.muted },
   filterTextActive: { color: C.white, fontWeight: "700" },
 
-  emptyText: { fontFamily: "NexaLight", fontSize: 14 },
+  emptyText: { fontFamily: "LatoLight", fontSize: 14 },
 });
 
 const oc = StyleSheet.create({
@@ -299,32 +299,32 @@ const oc = StyleSheet.create({
     elevation: 2, shadowColor: "#000", shadowOpacity: 0.05, shadowRadius: 8, shadowOffset: { width: 0, height: 2 },
   },
   cardHeader: { flexDirection: "row", alignItems: "flex-start", marginBottom: 10 },
-  orderNum:   { fontFamily: "NexaLight", fontSize: 12, fontWeight: "700", letterSpacing: 0.5 },
-  date:       { fontFamily: "NexaLight", fontSize: 11, marginTop: 2 },
+  orderNum:   { fontFamily: "LatoLight", fontSize: 12, fontWeight: "700", letterSpacing: 0.5 },
+  date:       { fontFamily: "LatoLight", fontSize: 11, marginTop: 2 },
   statusChip: { flexDirection: "row", alignItems: "center", gap: 4, borderRadius: 10, paddingHorizontal: 8, paddingVertical: 4 },
-  statusText: { fontFamily: "NexaLight", fontSize: 11, fontWeight: "700" },
+  statusText: { fontFamily: "LatoLight", fontSize: 11, fontWeight: "700" },
 
   clientRow: { flexDirection: "row", alignItems: "center", gap: 6, paddingVertical: 8, borderTopWidth: 1, marginBottom: 8 },
-  clientText: { fontFamily: "NexaLight", fontSize: 12, flex: 1 },
+  clientText: { fontFamily: "LatoLight", fontSize: 12, flex: 1 },
 
   itemsWrap: { borderTopWidth: 1, borderBottomWidth: 1, paddingVertical: 8, marginBottom: 8, gap: 4 },
   itemRow:   { flexDirection: "row", alignItems: "center", gap: 6 },
-  itemName:  { flex: 1, fontFamily: "NexaLight", fontSize: 12 },
-  itemQty:   { fontFamily: "NexaLight", fontSize: 11, color: C.muted },
-  itemPrice: { fontFamily: "NexaLight", fontSize: 12, fontWeight: "600", minWidth: 60, textAlign: "right" },
-  moreItems: { fontFamily: "NexaLight", fontSize: 11, marginTop: 2 },
+  itemName:  { flex: 1, fontFamily: "LatoLight", fontSize: 12 },
+  itemQty:   { fontFamily: "LatoLight", fontSize: 11, color: C.muted },
+  itemPrice: { fontFamily: "LatoLight", fontSize: 12, fontWeight: "600", minWidth: 60, textAlign: "right" },
+  moreItems: { fontFamily: "LatoLight", fontSize: 11, marginTop: 2 },
 
   totalRow:  { flexDirection: "row", justifyContent: "space-between", marginBottom: 6 },
-  totalLabel: { fontFamily: "NexaLight", fontSize: 12 },
-  totalVal:   { fontFamily: "NexaLight", fontSize: 14, fontWeight: "700", color: C.primary },
+  totalLabel: { fontFamily: "LatoLight", fontSize: 12 },
+  totalVal:   { fontFamily: "LatoLight", fontSize: 14, fontWeight: "700", color: C.primary },
 
   addrRow:  { flexDirection: "row", gap: 6, alignItems: "flex-start", marginBottom: 10 },
-  addrText: { fontFamily: "NexaLight", fontSize: 11, flex: 1, lineHeight: 16 },
+  addrText: { fontFamily: "LatoLight", fontSize: 11, flex: 1, lineHeight: 16 },
 
   actionsRow: { flexDirection: "row", gap: 8, marginTop: 6 },
   actionBtn: {
     flex: 1, borderRadius: 12, borderWidth: 1,
     paddingVertical: 9, alignItems: "center",
   },
-  actionText: { fontFamily: "NexaLight", fontSize: 12, fontWeight: "700" },
+  actionText: { fontFamily: "LatoLight", fontSize: 12, fontWeight: "700" },
 });

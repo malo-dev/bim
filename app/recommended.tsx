@@ -200,7 +200,7 @@ export default function RecommendedScreen() {
         {isLoading ? (
           <View style={{ flex: 1, alignItems: "center", justifyContent: "center" }}>
             <ActivityIndicator size="large" color={C.primary} />
-            <Text style={{ fontFamily: "NexaLight", color: C.textMut, marginTop: 12, fontSize: 13 }}>
+            <Text style={{ fontFamily: "LatoLight", color: C.textMut, marginTop: 12, fontSize: 13 }}>
               Chargement des articles…
             </Text>
           </View>
@@ -215,10 +215,10 @@ export default function RecommendedScreen() {
             ListEmptyComponent={
               <View style={{ alignItems: "center", paddingTop: 60 }}>
                 <NoData />
-                <Text style={{ fontFamily: "NexaBold", color: C.text, marginTop: 12, fontSize: 15 }}>
+                <Text style={{ fontFamily: "LatoBold", color: C.text, marginTop: 12, fontSize: 15 }}>
                   Aucun article recommandé
                 </Text>
-                <Text style={{ fontFamily: "NexaLight", color: C.textMut, marginTop: 4, fontSize: 13, textAlign: "center", paddingHorizontal: 32 }}>
+                <Text style={{ fontFamily: "LatoLight", color: C.textMut, marginTop: 4, fontSize: 13, textAlign: "center", paddingHorizontal: 32 }}>
                   Les articles marqués comme recommandés par l'admin apparaîtront ici.
                 </Text>
               </View>
@@ -243,10 +243,10 @@ function mkS(C: typeof LIGHT) { return StyleSheet.create({
   topBar:      { flexDirection: "row", alignItems: "center", paddingHorizontal: 16, paddingTop: 8, paddingBottom: 10, gap: 12 },
   backBtn:     { width: 40, height: 40, borderRadius: 20, backgroundColor: C.surface, alignItems: "center", justifyContent: "center" },
   titleBlock:  { flex: 1 },
-  title:       { fontFamily: "NexaBold", fontSize: 19, color: C.text },
-  subtitle:    { fontFamily: "NexaLight", fontSize: 12, color: C.textMut, marginTop: 2 },
+  title:       { fontFamily: "LatoBold", fontSize: 19, color: C.text },
+  subtitle:    { fontFamily: "LatoLight", fontSize: 12, color: C.textMut, marginTop: 2 },
   searchWrap:  { flexDirection: "row", alignItems: "center", marginHorizontal: 16, marginBottom: 12, backgroundColor: C.surface, borderRadius: 16, paddingHorizontal: 14, paddingVertical: 11, gap: 8 },
-  searchInput: { flex: 1, fontFamily: "NexaLight", fontSize: 14, color: C.text },
+  searchInput: { flex: 1, fontFamily: "LatoLight", fontSize: 14, color: C.text },
   row:         { gap: 16, paddingHorizontal: 16 },
   list:        { gap: 16, paddingBottom: 32, paddingTop: 16 },
 }); }
@@ -256,13 +256,13 @@ function mkC(C: typeof LIGHT) { return StyleSheet.create({
   imgWrap:      { height: 140, backgroundColor: C.surfLow, alignItems: "center", justifyContent: "center", padding: 16 },
   img:          { width: "100%", height: "100%" },
   body:         { padding: 12, gap: 5 },
-  name:         { fontFamily: "NexaBold", fontSize: 13, color: C.text, lineHeight: 18 },
-  company:      { fontFamily: "NexaLight", fontSize: 11, color: C.textMut },
+  name:         { fontFamily: "LatoBold", fontSize: 13, color: C.text, lineHeight: 18 },
+  company:      { fontFamily: "LatoLight", fontSize: 11, color: C.textMut },
   priceRow:     { flexDirection: "row", alignItems: "baseline", gap: 6, flexWrap: "wrap" },
-  origPrice:    { fontFamily: "NexaLight", fontSize: 10, color: C.textMut, textDecorationLine: "line-through" },
-  price:        { fontFamily: "NexaBold", fontSize: 15, color: C.primary },
+  origPrice:    { fontFamily: "LatoLight", fontSize: 10, color: C.textMut, textDecorationLine: "line-through" },
+  price:        { fontFamily: "LatoBold", fontSize: 15, color: C.primary },
   shopBtn:      { flexDirection: "row", alignItems: "center", gap: 4, marginTop: 4 },
-  shopText:     { fontFamily: "NexaBold", fontSize: 10, color: C.primary, letterSpacing: 0.3 },
+  shopText:     { fontFamily: "LatoBold", fontSize: 10, color: C.primary, letterSpacing: 0.3 },
   discBadge:    { position: "absolute", top: 10, right: 10, backgroundColor: C.green, borderRadius: 10, paddingHorizontal: 7, paddingVertical: 3, zIndex: 1 },
-  discBadgeText:{ fontFamily: "NexaBold", fontSize: 10, color: C.white },
+  discBadgeText:{ fontFamily: "LatoBold", fontSize: 10, color: C.white },
 }); }

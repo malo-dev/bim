@@ -402,8 +402,8 @@ const s = StyleSheet.create({
   iconBtn: { width: 40, height: 40, borderRadius: 20, backgroundColor: "rgba(255,255,255,0.15)", alignItems: "center", justifyContent: "center" },
   titleWrap:  { flexDirection: "row", alignItems: "center", gap: 8 },
   titleBadge: { width: 26, height: 26, borderRadius: 8, backgroundColor: "rgba(255,215,0,0.2)", alignItems: "center", justifyContent: "center" },
-  headerTitle: { color: C.white, fontSize: 15, fontFamily: "NexaLight", letterSpacing: 2 },
-  headerSub: { color: "rgba(255,255,255,0.6)", fontFamily: "NexaLight", fontSize: 12, paddingHorizontal: 20, marginTop: 6, marginBottom: 14 },
+  headerTitle: { color: C.white, fontSize: 15, fontFamily: "LatoLight", letterSpacing: 2 },
+  headerSub: { color: "rgba(255,255,255,0.6)", fontFamily: "LatoLight", fontSize: 12, paddingHorizontal: 20, marginTop: 6, marginBottom: 14 },
 
   searchWrap: {
     flexDirection: "row", alignItems: "center",
@@ -415,11 +415,11 @@ const s = StyleSheet.create({
     shadowOpacity: 0.07, shadowRadius: 8,
   },
   searchIconWrap: { width: 30, height: 30, borderRadius: 10, alignItems: "center", justifyContent: "center" },
-  searchInput: { flex: 1, fontFamily: "NexaLight", fontSize: 13 },
+  searchInput: { flex: 1, fontFamily: "LatoLight", fontSize: 13 },
 
   countRow: { flexDirection: "row", alignItems: "center", gap: 8, paddingHorizontal: 4, paddingTop: 16, paddingBottom: 8 },
   countDot: { width: 4, height: 16, borderRadius: 2 },
-  countText: { fontFamily: "NexaLight", fontSize: 12 },
+  countText: { fontFamily: "LatoLight", fontSize: 12 },
 
   list:   { padding: 16, paddingTop: 4, paddingBottom: 60 },
   noData: { flex: 1, justifyContent: "center", alignItems: "center" },
@@ -441,24 +441,24 @@ const cs = StyleSheet.create({
 
   badgePos: { position: "absolute", top: 12, left: 12, elevation: 4, shadowColor: C.deep, shadowOffset: { width: 0, height: 2 }, shadowOpacity: 0.3, shadowRadius: 6 },
   tagPos:   { position: "absolute", top: 14, right: 12, borderRadius: 20, paddingHorizontal: 10, paddingVertical: 4 },
-  tagText:  { fontFamily: "NexaLight", fontSize: 11, letterSpacing: 0.3 },
+  tagText:  { fontFamily: "LatoLight", fontSize: 11, letterSpacing: 0.3 },
 
   priceOverlay: { position: "absolute", bottom: 12, left: 12, flexDirection: "row", alignItems: "center", gap: 6, borderRadius: 20, paddingHorizontal: 10, paddingVertical: 5, borderWidth: 1 },
-  priceOverlayText:     { fontFamily: "NexaLight", fontSize: 15 },
+  priceOverlayText:     { fontFamily: "LatoLight", fontSize: 15 },
   priceOverlayCurrency: { fontSize: 11 },
 
   content: { padding: 16 },
-  name:    { fontFamily: "NexaLight", fontSize: 16, letterSpacing: 0.2, marginBottom: 5 },
-  desc:    { fontFamily: "NexaLight", fontSize: 12, lineHeight: 18, marginBottom: 12 },
+  name:    { fontFamily: "LatoLight", fontSize: 16, letterSpacing: 0.2, marginBottom: 5 },
+  desc:    { fontFamily: "LatoLight", fontSize: 12, lineHeight: 18, marginBottom: 12 },
   divider: { height: 1, marginBottom: 12 },
 
   footer:   { flexDirection: "row", alignItems: "center", justifyContent: "space-between" },
   metaRow:  { flexDirection: "row", gap: 8 },
   metaChip: { flexDirection: "row", alignItems: "center", gap: 4, borderRadius: 20, paddingHorizontal: 10, paddingVertical: 4 },
-  metaText: { fontFamily: "NexaLight", fontSize: 11 },
+  metaText: { fontFamily: "LatoLight", fontSize: 11 },
 
   btn:          { flexDirection: "row", alignItems: "center", gap: 8, paddingHorizontal: 16, paddingVertical: 10, borderRadius: 14, elevation: 4, shadowColor: C.violet, shadowOffset: { width: 0, height: 3 }, shadowOpacity: 0.28, shadowRadius: 6 },
-  btnText:      { color: C.white, fontFamily: "NexaLight", fontSize: 13, letterSpacing: 0.3 },
+  btnText:      { color: C.white, fontFamily: "LatoLight", fontSize: 13, letterSpacing: 0.3 },
   readMoreBtn:  { marginTop: 2, marginBottom: 6, alignSelf: "flex-start" },
-  readMoreText: { fontFamily: "NexaLight", fontSize: 11, letterSpacing: 0.3 },
+  readMoreText: { fontFamily: "LatoLight", fontSize: 11, letterSpacing: 0.3 },
 });

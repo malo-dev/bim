@@ -127,11 +127,11 @@ function StarsRow({ value, count, size = 14, ns = "row" }: { value: number; coun
       {[1,2,3,4,5].map(i => (
         <StarSvg key={i} size={size} filled={Math.min(1, Math.max(0, value - (i - 1)))} uid={`${ns}_${i}`} />
       ))}
-      <Text style={{ fontFamily: "NexaBold", fontSize: size - 2, color: C.text, marginLeft: 3 }}>
+      <Text style={{ fontFamily: "LatoBold", fontSize: size - 2, color: C.text, marginLeft: 3 }}>
         {value > 0 ? value.toFixed(1) : "—"}
       </Text>
       {count !== undefined && count > 0 && (
-        <Text style={{ fontFamily: "NexaLight", fontSize: size - 3, color: C.textMut }}>({count})</Text>
+        <Text style={{ fontFamily: "LatoLight", fontSize: size - 3, color: C.textMut }}>({count})</Text>
       )}
     </View>
   );
@@ -297,7 +297,7 @@ function ReviewsModal({ visible, onClose, companyId, companyName, userId }: Revi
                   </TouchableOpacity>
                   {editMode === "edit" && (
                     <TouchableOpacity onPress={() => setEditMode("none")} style={{ alignItems: "center", marginTop: -4 }}>
-                      <Text style={{ fontFamily: "NexaBold", fontSize: 12, color: C.textMut }}>Annuler</Text>
+                      <Text style={{ fontFamily: "LatoBold", fontSize: 12, color: C.textMut }}>Annuler</Text>
                     </TouchableOpacity>
                   )}
                 </View>
@@ -330,7 +330,7 @@ function ReviewsModal({ visible, onClose, companyId, companyName, userId }: Revi
               {otherNotes.length === 0 && !userNote && (
                 <View style={{ alignItems: "center", paddingVertical: 16, gap: 8 }}>
                   <Ionicons name="chatbubble-ellipses-outline" size={32} color={C.textMut} />
-                  <Text style={{ fontFamily: "NexaLight", fontSize: 13, color: C.textMut, textAlign: "center" }}>
+                  <Text style={{ fontFamily: "LatoLight", fontSize: 13, color: C.textMut, textAlign: "center" }}>
                     Soyez le premier à donner votre avis !
                   </Text>
                 </View>
@@ -626,41 +626,41 @@ function mkS(C: typeof LIGHT) { return StyleSheet.create({
   topBar:     { flexDirection: "row", alignItems: "center", justifyContent: "space-between", paddingHorizontal: 16, paddingVertical: 10 },
   iconBtn:    { width: 40, height: 40, borderRadius: 20, backgroundColor: C.border, alignItems: "center", justifyContent: "center" },
   iconBtnRel: { width: 40, height: 40, borderRadius: 20, alignItems: "center", justifyContent: "center" },
-  topBrand:   { fontFamily: "NexaBold", fontSize: 18, color: C.primary, letterSpacing: -0.3 },
+  topBrand:   { fontFamily: "LatoBold", fontSize: 18, color: C.primary, letterSpacing: -0.3 },
   badge:      { position: "absolute", top: 2, right: 2, minWidth: 16, height: 16, borderRadius: 8, backgroundColor: C.error, alignItems: "center", justifyContent: "center", paddingHorizontal: 3 },
-  badgeText:  { fontFamily: "NexaBold", fontSize: 9, color: C.white },
+  badgeText:  { fontFamily: "LatoBold", fontSize: 9, color: C.white },
   list:       { paddingBottom: 20 },
   center:     { flex: 1, alignItems: "center", justifyContent: "center", paddingVertical: 60, gap: 12 },
-  emptyText:  { fontFamily: "NexaLight", fontSize: 14, color: C.textMut },
+  emptyText:  { fontFamily: "LatoLight", fontSize: 14, color: C.textMut },
 
   hero:      { marginHorizontal: 16, marginTop: 16, height: 220, borderRadius: 36, overflow: "hidden", elevation: 8, shadowColor: C.deep, shadowOpacity: 0.18, shadowRadius: 20, shadowOffset: { width: 0, height: 8 } },
   heroImg:   { width: "100%", height: "100%" },
   heroCard:  { position: "absolute", bottom: 16, left: 16, right: 16, backgroundColor: C.heroCard, borderRadius: 24, paddingHorizontal: 18, paddingVertical: 14, borderWidth: 1, borderColor: C.heroBorder },
-  heroTitle: { fontFamily: "NexaBold", fontSize: 20, color: C.primary, marginBottom: 2 },
-  heroDesc:  { fontFamily: "NexaLight", fontSize: 12, color: C.textSec, lineHeight: 17 },
+  heroTitle: { fontFamily: "LatoBold", fontSize: 20, color: C.primary, marginBottom: 2 },
+  heroDesc:  { fontFamily: "LatoLight", fontSize: 12, color: C.textSec, lineHeight: 17 },
 
   searchWrap:  { paddingHorizontal: 16, marginTop: 16 },
   searchBox:   { flexDirection: "row", alignItems: "center", gap: 8, backgroundColor: C.searchBg, borderRadius: 16, borderWidth: 1, borderColor: C.border, paddingHorizontal: 14, height: 48, elevation: 2, shadowColor: "#0047FF", shadowOpacity: 0.04, shadowRadius: 10, shadowOffset: { width: 0, height: 2 } },
-  searchInput: { flex: 1, fontSize: 13, fontFamily: "NexaLight", color: C.text },
+  searchInput: { flex: 1, fontSize: 13, fontFamily: "LatoLight", color: C.text },
 
   sectionRow:      { flexDirection: "row", alignItems: "center", justifyContent: "space-between", paddingHorizontal: 16, marginTop: 20, marginBottom: 12 },
   sectionLabelRow: { flexDirection: "row", alignItems: "center", gap: 8 },
-  sectionLabel:    { fontFamily: "NexaBold", fontSize: 10, color: C.textMut, textTransform: "uppercase", letterSpacing: 1.5 },
+  sectionLabel:    { fontFamily: "LatoBold", fontSize: 10, color: C.textMut, textTransform: "uppercase", letterSpacing: 1.5 },
   countBadge:      { backgroundColor: C.primary, borderRadius: 10, paddingHorizontal: 7, paddingVertical: 2 },
-  countBadgeText:  { fontFamily: "NexaBold", fontSize: 10, color: C.white },
+  countBadgeText:  { fontFamily: "LatoBold", fontSize: 10, color: C.white },
 
   sortRow:        { flexDirection: "row", gap: 6 },
   sortChip:       { flexDirection: "row", alignItems: "center", gap: 4, paddingHorizontal: 10, paddingVertical: 6, borderRadius: 20, borderWidth: 1.5, borderColor: C.primary + "40", backgroundColor: C.searchBg },
   sortChipActive: { backgroundColor: C.primary, borderColor: C.primary },
-  sortChipText:   { fontFamily: "NexaBold", fontSize: 10, color: C.primary },
+  sortChipText:   { fontFamily: "LatoBold", fontSize: 10, color: C.primary },
 
   otherSection: { paddingHorizontal: 16, marginTop: 28 },
   otherScroll:  { paddingTop: 12, paddingBottom: 8, gap: 12 },
   otherCard:    { width: 155, height: 110, borderRadius: 22, overflow: "hidden", elevation: 4, shadowColor: C.deep, shadowOpacity: 0.14, shadowRadius: 12, shadowOffset: { width: 0, height: 4 }, justifyContent: "flex-end" },
   otherContent: { padding: 12, gap: 4 },
-  otherName:    { fontFamily: "NexaBold", fontSize: 13, color: C.white, lineHeight: 17 },
+  otherName:    { fontFamily: "LatoBold", fontSize: 13, color: C.white, lineHeight: 17 },
   otherLinkRow: { flexDirection: "row", alignItems: "center", gap: 4 },
-  otherLink:    { fontFamily: "NexaBold", fontSize: 10, color: "rgba(255,255,255,0.85)", letterSpacing: 0.3 },
+  otherLink:    { fontFamily: "LatoBold", fontSize: 10, color: "rgba(255,255,255,0.85)", letterSpacing: 0.3 },
 }); }
 
 function mkCc(C: typeof LIGHT) { return StyleSheet.create({
@@ -668,22 +668,22 @@ function mkCc(C: typeof LIGHT) { return StyleSheet.create({
   topRow:        { flexDirection: "row", alignItems: "flex-start", gap: 14 },
   logoWrap:      { width: 62, height: 62, borderRadius: 18, backgroundColor: C.card, borderWidth: 1, borderColor: C.border, alignItems: "center", justifyContent: "center", overflow: "hidden", padding: 6, elevation: 2, shadowColor: "#000", shadowOpacity: 0.06, shadowRadius: 6, shadowOffset: { width: 0, height: 2 } },
   logo:          { width: "100%", height: "100%" },
-  name:          { fontFamily: "NexaBold", fontSize: 15, color: C.text },
+  name:          { fontFamily: "LatoBold", fontSize: 15, color: C.text },
   myRatingBadge: { flexDirection: "row", alignItems: "center", gap: 4, marginTop: 2, backgroundColor: "rgba(245,158,11,0.10)", borderRadius: 10, paddingHorizontal: 7, paddingVertical: 3, alignSelf: "flex-start" },
-  myRatingText:  { fontFamily: "NexaBold", fontSize: 9, color: "#92400E" },
-  desc:          { fontFamily: "NexaLight", fontSize: 13, color: C.textSec, lineHeight: 19 },
+  myRatingText:  { fontFamily: "LatoBold", fontSize: 9, color: "#92400E" },
+  desc:          { fontFamily: "LatoLight", fontSize: 13, color: C.textSec, lineHeight: 19 },
   tagsRow:       { flexDirection: "row", flexWrap: "wrap", gap: 6 },
   tag:           { paddingHorizontal: 12, paddingVertical: 5, backgroundColor: C.primary + "14", borderRadius: 20, borderWidth: 1, borderColor: C.primary + "22" },
-  tagText:       { fontFamily: "NexaBold", fontSize: 10, color: C.primary, letterSpacing: 0.3 },
+  tagText:       { fontFamily: "LatoBold", fontSize: 10, color: C.primary, letterSpacing: 0.3 },
   infoRow:       { flexDirection: "row", flexWrap: "wrap", gap: 8 },
   infoChip:      { flexDirection: "row", alignItems: "center", gap: 4, backgroundColor: C.border, borderRadius: 20, paddingHorizontal: 10, paddingVertical: 5 },
-  infoText:      { fontFamily: "NexaLight", fontSize: 11, color: C.textSec },
+  infoText:      { fontFamily: "LatoLight", fontSize: 11, color: C.textSec },
   btnRow:        { flexDirection: "row", gap: 10, marginTop: 4 },
   btnOutline:    { flex: 1, flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 6, borderRadius: 16, borderWidth: 1.5, borderColor: C.primary + "40", paddingVertical: 12, backgroundColor: C.card },
-  btnOutlineText:{ fontFamily: "NexaBold", fontSize: 12, color: C.primary },
+  btnOutlineText:{ fontFamily: "LatoBold", fontSize: 12, color: C.primary },
   btnSolid:      { flex: 1.6, borderRadius: 16, overflow: "hidden" },
   btnGrad:       { flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 8, paddingVertical: 13 },
-  btnSolidText:  { fontFamily: "NexaBold", fontSize: 12, color: C.white },
+  btnSolidText:  { fontFamily: "LatoBold", fontSize: 12, color: C.white },
 }); }
 
 function mkRv(C: typeof LIGHT) { return StyleSheet.create({
@@ -691,30 +691,30 @@ function mkRv(C: typeof LIGHT) { return StyleSheet.create({
   sheet:         { backgroundColor: C.card, borderTopLeftRadius: 32, borderTopRightRadius: 32, height: "80%", flexShrink: 1 },
   handle:        { width: 44, height: 4, borderRadius: 2, backgroundColor: C.border, alignSelf: "center", marginTop: 12 },
   topBar:        { flexDirection: "row", alignItems: "flex-start", paddingHorizontal: 20, paddingTop: 14, paddingBottom: 10, borderBottomWidth: 1, borderBottomColor: C.border },
-  headerCompany: { fontFamily: "NexaBold", fontSize: 17, color: C.text },
-  headerSub:     { fontFamily: "NexaLight", fontSize: 12, color: C.textMut, marginTop: 2 },
+  headerCompany: { fontFamily: "LatoBold", fontSize: 17, color: C.text },
+  headerSub:     { fontFamily: "LatoLight", fontSize: 12, color: C.textMut, marginTop: 2 },
   closeBtn:      { width: 34, height: 34, borderRadius: 17, backgroundColor: C.border, alignItems: "center", justifyContent: "center" },
   avgCard:       { flexDirection: "row", alignItems: "center", gap: 16, marginHorizontal: 20, marginTop: 14, marginBottom: 4, backgroundColor: "rgba(245,158,11,0.07)", borderRadius: 20, paddingHorizontal: 18, paddingVertical: 14, borderWidth: 1, borderColor: "rgba(245,158,11,0.15)" },
-  avgNumber:     { fontFamily: "NexaBold", fontSize: 44, color: C.text, lineHeight: 50 },
-  avgCount:      { fontFamily: "NexaLight", fontSize: 11, color: C.textMut },
-  sectionTitle:  { fontFamily: "NexaBold", fontSize: 10, color: C.textMut, textTransform: "uppercase", letterSpacing: 1.4 },
+  avgNumber:     { fontFamily: "LatoBold", fontSize: 44, color: C.text, lineHeight: 50 },
+  avgCount:      { fontFamily: "LatoLight", fontSize: 11, color: C.textMut },
+  sectionTitle:  { fontFamily: "LatoBold", fontSize: 10, color: C.textMut, textTransform: "uppercase", letterSpacing: 1.4 },
   myNoteCard:    { backgroundColor: C.noteBg, borderRadius: 18, padding: 16, borderWidth: 1, borderColor: "rgba(245,158,11,0.22)", gap: 8 },
-  noteDate:      { fontFamily: "NexaLight", fontSize: 10, color: C.textMut, textTransform: "uppercase", letterSpacing: 0.5 },
-  noteComment:   { fontFamily: "NexaLight", fontSize: 13, color: C.textSec, lineHeight: 19 },
+  noteDate:      { fontFamily: "LatoLight", fontSize: 10, color: C.textMut, textTransform: "uppercase", letterSpacing: 0.5 },
+  noteComment:   { fontFamily: "LatoLight", fontSize: 13, color: C.textSec, lineHeight: 19 },
   myNoteActions: { flexDirection: "row", gap: 10, marginTop: 4 },
   actionBtnOutline:     { flex: 1, flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 5, borderRadius: 12, borderWidth: 1.5, borderColor: C.primary + "40", paddingVertical: 11, backgroundColor: C.card },
-  actionBtnOutlineText: { fontFamily: "NexaBold", fontSize: 12, color: C.primary },
+  actionBtnOutlineText: { fontFamily: "LatoBold", fontSize: 12, color: C.primary },
   actionBtnDanger:      { flex: 1, flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 5, borderRadius: 12, borderWidth: 1.5, borderColor: C.error + "40", paddingVertical: 11, backgroundColor: C.card },
-  actionBtnDangerText:  { fontFamily: "NexaBold", fontSize: 12, color: C.error },
+  actionBtnDangerText:  { fontFamily: "LatoBold", fontSize: 12, color: C.error },
   formCard:      { backgroundColor: C.noteBg, borderRadius: 22, padding: 20, gap: 16, borderWidth: 1, borderColor: C.border },
-  formHint:      { fontFamily: "NexaBold", fontSize: 15, color: C.text, textAlign: "center" },
+  formHint:      { fontFamily: "LatoBold", fontSize: 15, color: C.text, textAlign: "center" },
   commentWrap:   { backgroundColor: C.card, borderRadius: 14, borderWidth: 1, borderColor: C.border, paddingHorizontal: 14, paddingVertical: 10 },
-  commentInput:  { fontFamily: "NexaLight", fontSize: 13, color: C.text, minHeight: 70, textAlignVertical: "top", backgroundColor: "transparent" },
+  commentInput:  { fontFamily: "LatoLight", fontSize: 13, color: C.text, minHeight: 70, textAlignVertical: "top", backgroundColor: "transparent" },
   submitBtn:     { borderRadius: 14, overflow: "hidden" },
   submitGrad:    { flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 10, paddingVertical: 15 },
-  submitText:    { fontFamily: "NexaBold", fontSize: 14, color: C.white },
+  submitText:    { fontFamily: "LatoBold", fontSize: 14, color: C.white },
   reviewCard:    { backgroundColor: C.noteBg, borderRadius: 16, padding: 14, borderWidth: 1, borderColor: C.border },
   avatar:        { width: 36, height: 36, borderRadius: 18, backgroundColor: C.primary + "14", alignItems: "center", justifyContent: "center" },
-  avatarText:    { fontFamily: "NexaBold", fontSize: 15, color: C.primary },
-  reviewUser:    { fontFamily: "NexaBold", fontSize: 13, color: C.text, marginBottom: 2 },
+  avatarText:    { fontFamily: "LatoBold", fontSize: 15, color: C.primary },
+  reviewUser:    { fontFamily: "LatoBold", fontSize: 13, color: C.text, marginBottom: 2 },
 }); }

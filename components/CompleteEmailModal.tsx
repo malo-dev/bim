@@ -89,13 +89,13 @@ const s = StyleSheet.create({
   overlay: { flex: 1, backgroundColor: "rgba(0,0,0,0.6)", alignItems: "center", justifyContent: "center", padding: 24 },
   card: { width: "100%", backgroundColor: "#fff", borderRadius: 22, padding: 22, alignItems: "center" },
   iconWrap: { width: 56, height: 56, borderRadius: 28, backgroundColor: "#0035C5", alignItems: "center", justifyContent: "center", marginBottom: 14 },
-  cardTitle: { fontFamily: "NexaBold", fontSize: 17, color: "#1A1C1C", textAlign: "center" },
-  cardSub: { fontFamily: "NexaLight", fontSize: 12.5, color: "#747688", marginTop: 6, textAlign: "center", lineHeight: 18 },
+  cardTitle: { fontFamily: "LatoBold", fontSize: 17, color: "#1A1C1C", textAlign: "center" },
+  cardSub: { fontFamily: "LatoLight", fontSize: 12.5, color: "#747688", marginTop: 6, textAlign: "center", lineHeight: 18 },
 
   inputRow: { flexDirection: "row", alignItems: "center", gap: 10, marginTop: 20, width: "100%", borderWidth: 1.5, borderColor: "#E2E2E8", borderRadius: 14 },
-  input: { flex: 1, fontFamily: "NexaBold", fontSize: 14, color: "#1A1C1C", paddingVertical: 14, paddingRight: 12 },
+  input: { flex: 1, fontFamily: "LatoBold", fontSize: 14, color: "#1A1C1C", paddingVertical: 14, paddingRight: 12 },
 
-  errorText: { fontFamily: "NexaLight", fontSize: 11.5, color: "#EF4444", marginTop: 6, alignSelf: "flex-start" },
+  errorText: { fontFamily: "LatoLight", fontSize: 11.5, color: "#EF4444", marginTop: 6, alignSelf: "flex-start" },
   saveBtn: { width: "100%", borderRadius: 14, paddingVertical: 14, alignItems: "center", backgroundColor: "#0035C5", marginTop: 18 },
-  saveText: { fontFamily: "NexaBold", fontSize: 14, color: "#fff" },
+  saveText: { fontFamily: "LatoBold", fontSize: 14, color: "#fff" },
 });

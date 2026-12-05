@@ -108,7 +108,7 @@ function StatusTimeline({ status }: { status: OrderStatus }) {
               ]}>
                 <Ionicons name={meta.icon as any} size={14} color={done ? C.white : C.textMut} />
               </View>
-              <Text numberOfLines={1} style={[tl.hLabel, { color: done ? meta.color : C.textMut, fontFamily: current ? "NexaBold" : "NexaLight" }]}>
+              <Text numberOfLines={1} style={[tl.hLabel, { color: done ? meta.color : C.textMut, fontFamily: current ? "LatoBold" : "LatoLight" }]}>
                 {SHORT_LABELS[step]}
               </Text>
             </View>
@@ -592,31 +592,31 @@ function mkS(C: typeof LIGHT) { return StyleSheet.create({
   header:      { backgroundColor: C.card, borderBottomWidth: 1, borderBottomColor: C.border, elevation: 2, shadowColor: "#000", shadowOpacity: 0.04, shadowRadius: 6, shadowOffset: { width: 0, height: 2 } },
   topBar:      { flexDirection: "row", alignItems: "center", paddingHorizontal: 16, paddingVertical: 12, gap: 12 },
   iconBtn:     { width: 40, height: 40, borderRadius: 20, backgroundColor: C.iconBtnBg, alignItems: "center", justifyContent: "center" },
-  headerTitle: { fontFamily: "NexaBold", fontSize: 17, color: C.text },
-  headerSub:   { fontFamily: "NexaLight", fontSize: 11, color: C.textMut, marginTop: 1 },
+  headerTitle: { fontFamily: "LatoBold", fontSize: 17, color: C.text },
+  headerSub:   { fontFamily: "LatoLight", fontSize: 11, color: C.textMut, marginTop: 1 },
 
   /* Status card */
   statusCard:  { backgroundColor: C.card, borderRadius: 20, borderWidth: 1, padding: 16, flexDirection: "row", alignItems: "center", gap: 12, elevation: 1, shadowColor: "#000", shadowOpacity: 0.03, shadowRadius: 6, shadowOffset: { width: 0, height: 2 } },
   statusIcon:  { width: 56, height: 56, borderRadius: 16, alignItems: "center", justifyContent: "center" },
-  statusLabel: { fontFamily: "NexaBold", fontSize: 16 },
-  statusDesc:  { fontFamily: "NexaLight", fontSize: 12, color: C.textSec, marginTop: 3, lineHeight: 17 },
+  statusLabel: { fontFamily: "LatoBold", fontSize: 16 },
+  statusDesc:  { fontFamily: "LatoLight", fontSize: 12, color: C.textSec, marginTop: 3, lineHeight: 17 },
   paidBadge:   { flexDirection: "row", alignItems: "center", gap: 4, backgroundColor: C.green + "12", borderRadius: 10, paddingHorizontal: 8, paddingVertical: 4 },
-  paidBadgeText: { fontFamily: "NexaBold", fontSize: 11, color: C.green },
+  paidBadgeText: { fontFamily: "LatoBold", fontSize: 11, color: C.green },
 
   /* Card */
   card:      { backgroundColor: C.card, borderRadius: 20, padding: 18, elevation: 1, shadowColor: "#000", shadowOpacity: 0.03, shadowRadius: 6, shadowOffset: { width: 0, height: 2 } },
-  cardTitle: { fontFamily: "NexaBold", fontSize: 14, color: C.text, marginBottom: 14 },
+  cardTitle: { fontFamily: "LatoBold", fontSize: 14, color: C.text, marginBottom: 14 },
 
   /* Items */
   itemRow:     { flexDirection: "row", alignItems: "center", paddingVertical: 9, gap: 8 },
   itemDivider: { borderBottomWidth: 1, borderBottomColor: C.border },
   itemDot:     { width: 6, height: 6, borderRadius: 3, backgroundColor: C.primary + "50" },
-  itemName:    { flex: 1, fontFamily: "NexaLight", fontSize: 13, color: C.text },
-  itemQty:     { fontFamily: "NexaLight", fontSize: 12, color: C.textMut },
-  itemPrice:   { fontFamily: "NexaBold", fontSize: 13, color: C.primary, minWidth: 72, textAlign: "right" },
+  itemName:    { flex: 1, fontFamily: "LatoLight", fontSize: 13, color: C.text },
+  itemQty:     { fontFamily: "LatoLight", fontSize: 12, color: C.textMut },
+  itemPrice:   { fontFamily: "LatoBold", fontSize: 13, color: C.primary, minWidth: 72, textAlign: "right" },
   totalRow:    { flexDirection: "row", justifyContent: "space-between", paddingTop: 12, marginTop: 4, borderTopWidth: 1, borderTopColor: C.border },
-  totalLabel:  { fontFamily: "NexaBold", fontSize: 14, color: C.text },
-  totalVal:    { fontFamily: "NexaBold", fontSize: 16, color: C.primary },
+  totalLabel:  { fontFamily: "LatoBold", fontSize: 14, color: C.text },
+  totalVal:    { fontFamily: "LatoBold", fontSize: 16, color: C.primary },
 
   /* Address */
   addrRow:  { flexDirection: "row", alignItems: "flex-start", gap: 10 },
@@ -624,61 +624,61 @@ function mkS(C: typeof LIGHT) { return StyleSheet.create({
   bonusInput: {
     borderWidth: 1, borderColor: C.border, borderRadius: 14,
     paddingHorizontal: 14, paddingVertical: 12,
-    fontFamily: "NexaLight", fontSize: 14, color: C.text,
+    fontFamily: "LatoLight", fontSize: 14, color: C.text,
     backgroundColor: C.bg,
   },
-  addrText: { flex: 1, fontFamily: "NexaLight", fontSize: 13, color: C.text, lineHeight: 19, paddingTop: 6 },
+  addrText: { flex: 1, fontFamily: "LatoLight", fontSize: 13, color: C.text, lineHeight: 19, paddingTop: 6 },
 
   /* Livreur */
   livreurRow:    { flexDirection: "row", alignItems: "center", gap: 12, marginBottom: 12 },
   livreurAvatar: { width: 48, height: 48, borderRadius: 24, backgroundColor: C.primary + "10", alignItems: "center", justifyContent: "center" },
-  livreurName:   { fontFamily: "NexaBold", fontSize: 15, color: C.text },
-  livreurRating: { fontFamily: "NexaLight", fontSize: 12, color: C.textMut },
-  livreurPhone:  { fontFamily: "NexaBold", fontSize: 12, color: C.text, marginTop: 2 },
+  livreurName:   { fontFamily: "LatoBold", fontSize: 15, color: C.text },
+  livreurRating: { fontFamily: "LatoLight", fontSize: 12, color: C.textMut },
+  livreurPhone:  { fontFamily: "LatoBold", fontSize: 12, color: C.text, marginTop: 2 },
   onlineDot:     { width: 6, height: 6, borderRadius: 3, backgroundColor: C.green },
-  onlineText:    { fontFamily: "NexaBold", fontSize: 10, color: C.green },
+  onlineText:    { fontFamily: "LatoBold", fontSize: 10, color: C.green },
   etaRow:        { flexDirection: "row", alignItems: "center", gap: 6, backgroundColor: C.primary + "10", borderRadius: 10, paddingHorizontal: 10, paddingVertical: 6, marginBottom: 12 },
-  etaText:       { fontFamily: "NexaBold", fontSize: 12, color: C.primary },
+  etaText:       { fontFamily: "LatoBold", fontSize: 12, color: C.primary },
   livreurMapWrap:{ height: 160, borderRadius: 16, overflow: "hidden", backgroundColor: C.bg, marginBottom: 12 },
   livreurBtns:   { flexDirection: "row", gap: 10 },
   livreurBtn:    { flex: 1, flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 6, borderRadius: 12, paddingVertical: 10 },
-  livreurBtnText:{ fontFamily: "NexaBold", fontSize: 13, color: C.white },
+  livreurBtnText:{ fontFamily: "LatoBold", fontSize: 13, color: C.white },
 
   /* Pay button */
   payBtn:      { borderRadius: 20, overflow: "hidden", elevation: 3, shadowColor: C.green, shadowOpacity: 0.25, shadowRadius: 10, shadowOffset: { width: 0, height: 4 } },
   payGrad:     { flexDirection: "row", alignItems: "center", padding: 16, gap: 14 },
   payIconWrap: { width: 44, height: 44, borderRadius: 22, backgroundColor: "rgba(255,255,255,0.2)", alignItems: "center", justifyContent: "center" },
-  payTitle:    { fontFamily: "NexaBold", fontSize: 15, color: C.white },
-  paySub:      { fontFamily: "NexaLight", fontSize: 12, color: "rgba(255,255,255,0.80)", marginTop: 2 },
+  payTitle:    { fontFamily: "LatoBold", fontSize: 15, color: C.white },
+  paySub:      { fontFamily: "LatoLight", fontSize: 12, color: "rgba(255,255,255,0.80)", marginTop: 2 },
 
   /* PIN */
-  pinHint:    { fontFamily: "NexaLight", fontSize: 13, color: C.textSec, textAlign: "center", marginBottom: 16 },
+  pinHint:    { fontFamily: "LatoLight", fontSize: 13, color: C.textSec, textAlign: "center", marginBottom: 16 },
   pinDots:    { flexDirection: "row", justifyContent: "center", gap: 12, marginBottom: 8 },
   pinDot:     { width: 16, height: 16, borderRadius: 8, borderWidth: 2, backgroundColor: "transparent" },
-  pinError:   { fontFamily: "NexaLight", fontSize: 12, color: C.red, textAlign: "center", marginBottom: 8 },
+  pinError:   { fontFamily: "LatoLight", fontSize: 12, color: C.red, textAlign: "center", marginBottom: 8 },
   confirmBtn: { borderRadius: 16, overflow: "hidden", marginTop: 16 },
   confirmGrad:{ flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 10, paddingVertical: 15 },
-  confirmText:{ fontFamily: "NexaBold", fontSize: 15, color: C.white },
+  confirmText:{ fontFamily: "LatoBold", fontSize: 15, color: C.white },
 
   /* Cancel / Refund */
   cancelBtn:  { flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 8, paddingVertical: 12, borderRadius: 14, borderWidth: 1, borderColor: C.red + "30", backgroundColor: C.red + "06" },
-  cancelText: { fontFamily: "NexaBold", fontSize: 13, color: C.red },
+  cancelText: { fontFamily: "LatoBold", fontSize: 13, color: C.red },
   refundCard: { flexDirection: "row", alignItems: "flex-start", gap: 12, backgroundColor: C.card, borderRadius: 16, borderWidth: 1, borderColor: C.primary + "30", padding: 14 },
-  refundTitle:{ fontFamily: "NexaBold", fontSize: 13, marginBottom: 4 },
-  refundSub:  { fontFamily: "NexaLight", fontSize: 12, color: C.textSec, lineHeight: 17 },
+  refundTitle:{ fontFamily: "LatoBold", fontSize: 13, marginBottom: 4 },
+  refundSub:  { fontFamily: "LatoLight", fontSize: 12, color: C.textSec, lineHeight: 17 },
   refundCall: { flexDirection: "row", alignItems: "center", gap: 5, marginTop: 8 },
-  refundCallText: { fontFamily: "NexaBold", fontSize: 13, color: C.green },
+  refundCallText: { fontFamily: "LatoBold", fontSize: 13, color: C.green },
 
   /* Support */
   supportBtn:  { flexDirection: "row", alignItems: "center", gap: 12, backgroundColor: C.card, borderRadius: 16, padding: 14, borderWidth: 1, borderColor: C.border },
   supportIcon: { width: 40, height: 40, borderRadius: 20, alignItems: "center", justifyContent: "center" },
-  supportLabel:{ fontFamily: "NexaLight", fontSize: 11, color: C.textMut, marginBottom: 2 },
-  supportNum:  { fontFamily: "NexaBold", fontSize: 14, color: C.green },
+  supportLabel:{ fontFamily: "LatoLight", fontSize: 11, color: C.textMut, marginBottom: 2 },
+  supportNum:  { fontFamily: "LatoBold", fontSize: 14, color: C.green },
 
   /* Home button */
   homeBtn:  { borderRadius: 20, overflow: "hidden", elevation: 3, shadowColor: C.blue, shadowOpacity: 0.25, shadowRadius: 10, shadowOffset: { width: 0, height: 4 } },
   homeGrad: { flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 10, paddingVertical: 16 },
-  homeText: { fontFamily: "NexaBold", fontSize: 15, color: C.white },
+  homeText: { fontFamily: "LatoBold", fontSize: 15, color: C.white },
 }); }
 
 /* ─── TIMELINE STYLES ─────────────────────────────────────────────────── */
@@ -690,15 +690,15 @@ function mkTl(C: typeof LIGHT) { return StyleSheet.create({
   hLabel:       { fontSize: 9.5, marginTop: 5, textAlign: "center" },
   cancelledBox: { alignItems: "center", gap: 10, paddingVertical: 8 },
   cancelIcon:   { width: 60, height: 60, borderRadius: 30, alignItems: "center", justifyContent: "center" },
-  cancelTitle:  { fontFamily: "NexaBold", fontSize: 16 },
-  cancelDesc:   { fontFamily: "NexaLight", fontSize: 12, color: C.textMut, textAlign: "center" },
+  cancelTitle:  { fontFamily: "LatoBold", fontSize: 16 },
+  cancelDesc:   { fontFamily: "LatoLight", fontSize: 12, color: C.textMut, textAlign: "center" },
 }); }
 
 /* ─── PIN PAD STYLES ─────────────────────────────────────────────────── */
 function mkPp(C: typeof LIGHT) { return StyleSheet.create({
   grid:    { flexDirection: "row", flexWrap: "wrap", marginTop: 8 },
   key:     { width: "33.33%", alignItems: "center", justifyContent: "center", paddingVertical: 16 },
-  keyText: { fontFamily: "NexaBold", fontSize: 22, color: C.text },
+  keyText: { fontFamily: "LatoBold", fontSize: 22, color: C.text },
 }); }
 
 /* ─── PAYMENT BOTTOM SHEET STYLES ────────────────────────────────────── */
@@ -708,17 +708,17 @@ function mkPm(C: typeof LIGHT) { return StyleSheet.create({
   handle:      { width: 40, height: 4, borderRadius: 2, backgroundColor: "#D1D5DB", alignSelf: "center", marginVertical: 14 },
   header:      { alignItems: "center", marginBottom: 8 },
   amountBadge: { flexDirection: "row", alignItems: "center", gap: 8, backgroundColor: C.green + "12", borderRadius: 20, paddingHorizontal: 16, paddingVertical: 8, marginBottom: 12 },
-  amountTxt:   { fontFamily: "NexaBold", fontSize: 18 },
-  title:       { fontFamily: "NexaBold", fontSize: 20, marginBottom: 6, textAlign: "center" },
-  sub:         { fontFamily: "NexaBold", fontSize: 13, textAlign: "center", lineHeight: 18 },
+  amountTxt:   { fontFamily: "LatoBold", fontSize: 18 },
+  title:       { fontFamily: "LatoBold", fontSize: 20, marginBottom: 6, textAlign: "center" },
+  sub:         { fontFamily: "LatoBold", fontSize: 13, textAlign: "center", lineHeight: 18 },
   dots:        { flexDirection: "row", justifyContent: "center", gap: 14, marginVertical: 18 },
   dot:         { width: 18, height: 18, borderRadius: 9, borderWidth: 2, backgroundColor: "transparent" },
-  pinError:    { fontFamily: "NexaBold", fontSize: 13, textAlign: "center", marginBottom: 4 },
+  pinError:    { fontFamily: "LatoBold", fontSize: 13, textAlign: "center", marginBottom: 4 },
   confirmBtn:  { borderRadius: 18, overflow: "hidden", marginTop: 12 },
   confirmGrad: { flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 10, paddingVertical: 16 },
-  confirmTxt:  { fontFamily: "NexaBold", fontSize: 16, color: C.white },
+  confirmTxt:  { fontFamily: "LatoBold", fontSize: 16, color: C.white },
   cancelBtn:   { alignItems: "center", paddingVertical: 14 },
-  cancelTxt:   { fontFamily: "NexaBold", fontSize: 14 },
+  cancelTxt:   { fontFamily: "LatoBold", fontSize: 14 },
 }); }
 
 /* ─── RATING MODAL STYLES ─────────────────────────────────────────────── */
@@ -727,15 +727,15 @@ function mkRm(C: typeof LIGHT) { return StyleSheet.create({
   sheet:       { backgroundColor: C.card, borderTopLeftRadius: 30, borderTopRightRadius: 30, padding: 24, paddingBottom: 40, alignItems: "center" },
   handle:      { width: 40, height: 4, borderRadius: 2, backgroundColor: "#D1D5DB", alignSelf: "center", marginBottom: 20 },
   avatarWrap:  { width: 64, height: 64, borderRadius: 32, backgroundColor: C.primary + "10", alignItems: "center", justifyContent: "center", marginBottom: 12 },
-  title:       { fontFamily: "NexaBold", fontSize: 18, color: C.text, marginBottom: 4, textAlign: "center" },
-  sub:         { fontFamily: "NexaLight", fontSize: 12, color: C.textMut, textAlign: "center", marginBottom: 16, lineHeight: 18 },
+  title:       { fontFamily: "LatoBold", fontSize: 18, color: C.text, marginBottom: 4, textAlign: "center" },
+  sub:         { fontFamily: "LatoLight", fontSize: 12, color: C.textMut, textAlign: "center", marginBottom: 16, lineHeight: 18 },
   stars:       { flexDirection: "row", gap: 8, marginBottom: 10 },
-  scoreLabel:  { fontFamily: "NexaBold", fontSize: 14, marginBottom: 14 },
-  input:       { width: "100%", borderWidth: 1.5, borderColor: C.border, borderRadius: 14, padding: 12, fontFamily: "NexaLight", fontSize: 13, minHeight: 70, marginBottom: 16, color: C.text },
+  scoreLabel:  { fontFamily: "LatoBold", fontSize: 14, marginBottom: 14 },
+  input:       { width: "100%", borderWidth: 1.5, borderColor: C.border, borderRadius: 14, padding: 12, fontFamily: "LatoLight", fontSize: 13, minHeight: 70, marginBottom: 16, color: C.text },
   submitBtn:   { borderRadius: 16, overflow: "hidden", width: "100%" },
   submitGrad:  { flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 8, paddingVertical: 15 },
-  submitText:  { fontFamily: "NexaBold", fontSize: 14, color: C.white },
+  submitText:  { fontFamily: "LatoBold", fontSize: 14, color: C.white },
   skipBtn:     { paddingVertical: 14 },
-  skipText:    { fontFamily: "NexaLight", fontSize: 13, color: C.textMut },
+  skipText:    { fontFamily: "LatoLight", fontSize: 13, color: C.textMut },
   successWrap: { alignItems: "center", gap: 10, paddingVertical: 8, width: "100%" },
 }); }

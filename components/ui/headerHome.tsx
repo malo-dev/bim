@@ -188,7 +188,7 @@ const s = StyleSheet.create({
 
   greetWrap: { flex: 1 },
   premiumLabel: {
-    fontFamily: "NexaRegular",
+    fontFamily: "Lato",
     fontSize: 9,
     color: "#0047FF55",
     textTransform: "uppercase",
@@ -196,7 +196,7 @@ const s = StyleSheet.create({
     marginBottom: 1,
   },
   greetName: {
-    fontFamily: "NexaBold",
+    fontFamily: "LatoBold",
     fontSize: 16,
     color: W.text,
   },
@@ -218,7 +218,7 @@ const s = StyleSheet.create({
     borderWidth: 2, borderColor: W.white,
   },
   notifBadgeTxt: {
-    fontFamily: "NexaBold",
+    fontFamily: "LatoBold",
     fontSize: 9,
     color: W.white,
   },
@@ -257,7 +257,7 @@ const s = StyleSheet.create({
     alignItems: "flex-start",
   },
   balanceLabel: {
-    fontFamily: "NexaRegular",
+    fontFamily: "Lato",
     fontSize: 10,
     color: W.muted,
     textTransform: "uppercase",
@@ -266,18 +266,18 @@ const s = StyleSheet.create({
   },
   balanceRow: { flexDirection: "row", alignItems: "baseline", gap: 7 },
   balanceNum: {
-    fontFamily: "NexaBold",
+    fontFamily: "LatoBold",
     fontSize: 44,
     color: W.text,
     lineHeight: 50,
   },
   balanceEC: {
-    fontFamily: "NexaBold",
+    fontFamily: "LatoBold",
     fontSize: 24,
     color: W.primary,
   },
   brandTag: {
-    fontFamily: "NexaBold",
+    fontFamily: "LatoBold",
     fontSize: 18,
     color: "#0047FF28",
     fontStyle: "italic",
@@ -290,7 +290,7 @@ const s = StyleSheet.create({
     marginTop: 16,
   },
   cardNumber: {
-    fontFamily: "NexaRegular",
+    fontFamily: "Lato",
     fontSize: 13,
     color: W.muted,
     letterSpacing: 3,
@@ -298,7 +298,7 @@ const s = StyleSheet.create({
   },
   cardMeta: { flexDirection: "row", gap: 18, alignItems: "center" },
   metaLabel: {
-    fontFamily: "NexaRegular",
+    fontFamily: "Lato",
     fontSize: 9,
     color: "#AAB4C8",
     textTransform: "uppercase",
@@ -306,7 +306,7 @@ const s = StyleSheet.create({
     marginBottom: 3,
   },
   metaValue: {
-    fontFamily: "NexaBold",
+    fontFamily: "LatoBold",
     fontSize: 13,
     color: W.text,
   },
@@ -317,7 +317,7 @@ const s = StyleSheet.create({
     backgroundColor: W.green,
   },
   statusText: {
-    fontFamily: "NexaBold",
+    fontFamily: "LatoBold",
     fontSize: 12,
     color: W.green,
   },

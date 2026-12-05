@@ -1,4 +1,5 @@
 import "@/i18n";
+import UpdateButton from "@/components/UpdateButton";
 import React from "react";
 import { DarkTheme, DefaultTheme, ThemeProvider, Stack, useRouter } from "expo-router";
 import { StatusBar } from "expo-status-bar";
@@ -212,10 +213,6 @@ export default function RootLayout() {
 
   /* ── Fonts ── */
   const [fontsLoaded] = useFonts({
-    Gobold:      require("@/assets/fonts/Gobold Bold.otf"),
-    NexaLight:   require("@/assets/fonts/Nexa-ExtraLight.ttf"),
-    NexaRegular: require("@/assets/fonts/Nexa-ExtraLight.ttf"),
-    NexaBold:    require("@/assets/fonts/Nexa-Heavy.ttf"),
     // Police du design BIM NEXT (thème Graphite)
     LatoLight:   require("@/assets/fonts/Lato_300Light.ttf"),
     Lato:        require("@/assets/fonts/Lato_400Regular.ttf"),
@@ -309,6 +306,8 @@ export default function RootLayout() {
 
               </AuthGuard>
               <StatusBar style={isDark ? "light" : "dark"} />
+              {/* « Mettre à jour l'app » : visible sur tous les écrans (connexion comprise) dès qu'une version est publiée */}
+              <UpdateButton />
 
               {/* Écran de reprise — logo + dégradé, 800ms puis fondu */}
               {showResume && (

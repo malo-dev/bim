@@ -140,14 +140,14 @@ const s = StyleSheet.create({
   overlay: { flex: 1, backgroundColor: "rgba(0,0,0,0.55)", alignItems: "center", justifyContent: "center", padding: 24 },
   card: { width: "100%", backgroundColor: "#fff", borderRadius: 22, padding: 22 },
   closeBtn: { position: "absolute", top: 14, right: 14, width: 28, height: 28, borderRadius: 14, backgroundColor: "#F0F0F2", alignItems: "center", justifyContent: "center" },
-  title: { fontFamily: "NexaBold", fontSize: 17, color: "#1A1C1C", marginTop: 6 },
-  sub: { fontFamily: "NexaLight", fontSize: 12.5, color: "#747688", marginTop: 6, lineHeight: 18 },
+  title: { fontFamily: "LatoBold", fontSize: 17, color: "#1A1C1C", marginTop: 6 },
+  sub: { fontFamily: "LatoLight", fontSize: 12.5, color: "#747688", marginTop: 6, lineHeight: 18 },
 
-  input: { borderWidth: 1.5, borderColor: "#E2E2E8", borderRadius: 14, paddingHorizontal: 14, paddingVertical: 13, fontFamily: "NexaBold", fontSize: 14, color: "#1A1C1C", marginTop: 16 },
+  input: { borderWidth: 1.5, borderColor: "#E2E2E8", borderRadius: 14, paddingHorizontal: 14, paddingVertical: 13, fontFamily: "LatoBold", fontSize: 14, color: "#1A1C1C", marginTop: 16 },
   inputRow: { flexDirection: "row", alignItems: "center", gap: 8, marginTop: 10 },
   eyeBtn: { padding: 8 },
 
   btn: { borderRadius: 14, paddingVertical: 14, alignItems: "center", backgroundColor: "#0035C5", marginTop: 18 },
-  btnText: { fontFamily: "NexaBold", fontSize: 14, color: "#fff" },
-  resend: { fontFamily: "NexaBold", fontSize: 12, color: "#0035C5" },
+  btnText: { fontFamily: "LatoBold", fontSize: 14, color: "#fff" },
+  resend: { fontFamily: "LatoBold", fontSize: 12, color: "#0035C5" },
 });

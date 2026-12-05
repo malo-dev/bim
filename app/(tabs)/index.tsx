@@ -12,7 +12,6 @@ import { TYPE_META, ec, useTh } from "@/components/bim/theme";
 import { Appear, BLogo, BimBackground, Glass, Glow, Ink, PressScale, RoundButton, SectionLabel, Swap, T } from "@/components/bim/ui";
 import { useTabBarScroll } from "@/components/bim/tabBlur";
 import { useEnsureLocation } from "@/hooks/useEnsureLocation";
-import { useOtaUpdate } from "@/hooks/useOtaUpdate";
 import { useUnreadNotifications } from "@/hooks/useUnreadNotifications";
 import { OrderArt, orderArtItem, orderStatus } from "@/components/bim/orders";
 import { useGetMySavingsQuery, useGetUserOrdersQuery } from "@/services/orderService";
@@ -93,7 +92,6 @@ export default function HomeScreen() {
   const liveOrder = activeOrders[0];
   const { data: sectorsData } = useGetAllSectorsQuery({ page: 1, pageSize: 30, search: "", paginate: false });
   useEnsureLocation();
-  const ota = useOtaUpdate();
 
   // Course de taxi en cours → raccourci pour la rouvrir directement.
   const { data: activeRideData, refetch: refetchRide } = useGetMyActiveRideQuery(undefined, { skip: !userId, pollingInterval: 15000 });
@@ -132,15 +130,6 @@ export default function HomeScreen() {
           </View>
           <RoundButton icon="bell" label={`Notifications${unread ? `, ${unread} nouvelles` : ""}`} badge={unread} onPress={() => router.push("/notification" as any)} />
         </Appear>
-
-        {ota.available && (
-          <Appear kind="rise">
-            <PressScale onPress={ota.apply} accessibilityLabel="Installer la mise à jour" style={{ marginTop: 14, flexDirection: "row", alignItems: "center", gap: 10, padding: 12, borderRadius: 18, backgroundColor: th.accent }}>
-              <BimIcon name="download" size={18} color={th.onAccent} />
-              <T w="bold" size={14} color={th.onAccent} style={{ flex: 1 }}>{ota.applying ? "Mise à jour…" : "Nouvelle version disponible — toucher pour installer"}</T>
-            </PressScale>
-          </Appear>
-        )}
 
         {activeRide && (
           <Appear kind="rise">

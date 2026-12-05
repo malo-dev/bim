@@ -205,7 +205,7 @@ const st = StyleSheet.create({
     borderColor: ORANGE + "40",
   },
   badgeText: {
-    fontFamily: "NexaLight",
+    fontFamily: "LatoLight",
     fontSize: 10,
   },
 
@@ -227,13 +227,13 @@ const st = StyleSheet.create({
     gap: 5,
   },
   bubbleText: {
-    fontFamily: "NexaLight",
+    fontFamily: "LatoLight",
     fontSize: 12,
     flex: 1,
     lineHeight: 16,
   },
   feedbackText: {
-    fontFamily: "NexaLight",
+    fontFamily: "LatoLight",
     fontSize: 11,
     flex: 1,
     lineHeight: 15,
@@ -242,7 +242,7 @@ const st = StyleSheet.create({
 
   statusLabel: {
     color: "rgba(255,255,255,0.9)",
-    fontFamily: "NexaLight",
+    fontFamily: "LatoLight",
     fontSize: 11,
     textShadowColor: "rgba(0,0,0,0.6)",
     textShadowOffset: { width: 0, height: 1 },

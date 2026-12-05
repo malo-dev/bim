@@ -94,9 +94,9 @@ export const COLORS = {
 
 /* ───────── FONTS APP (TES FONTS) ───────── */
 export const FONTS = {
-  light: "NexaLight",
-  regular: "NexaRegular",
-  bold: "NexaBold",
+  light: "LatoLight",
+  regular: "Lato",
+  bold: "LatoBold",
 };
 
 /* ───────── SYSTEM FONTS FALLBACK ───────── */

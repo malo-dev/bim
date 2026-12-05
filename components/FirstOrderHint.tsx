@@ -47,6 +47,6 @@ function mkS(C: typeof LIGHT) { return StyleSheet.create({
     backgroundColor: C.bg, borderRadius: 18,
     marginHorizontal: 20, marginBottom: 14, padding: 14,
   },
-  title: { fontFamily: "NexaBold", fontSize: 13, color: C.text },
-  sub:   { fontFamily: "NexaLight", fontSize: 12, color: C.sub, marginTop: 2, lineHeight: 16 },
+  title: { fontFamily: "LatoBold", fontSize: 13, color: C.text },
+  sub:   { fontFamily: "LatoLight", fontSize: 12, color: C.sub, marginTop: 2, lineHeight: 16 },
 }); }

@@ -1,54 +1,71 @@
-import { useCallback, useEffect, useRef, useState } from "react";
-import { AppState } from "react-native";
+import { useEffect, useState } from "react";
 import * as Updates from "expo-updates";
 
 /**
- * Détecte les mises à jour OTA publiées via `eas update` (bundle JS, pas
- * besoin de repasser par le PlayStore). Vérifie au lancement ET à chaque
- * retour au premier plan (ex: l'utilisateur revient du PlayStore après avoir
- * cliqué sur "Nouvelle version disponible") — si un bundle est trouvé à ce
- * moment-là, il est appliqué automatiquement (l'app se recharge toute seule).
- * `available`/`apply` restent exposés pour la bannière manuelle si l'utilisateur
- * est resté dans l'app.
+ * Mises à jour OTA publiées via `eas update` (bundle JS, sans repasser par le
+ * store). État UNIQUE partagé par toute l'app : le bouton « Mettre à jour
+ * l'app » (components/UpdateButton, affiché sur tous les écrans, connexion
+ * comprise) et tout autre écran voient la même chose.
+ *
+ *   - checkOta()          : demande au serveur Expo s'il y a une nouvelle version
+ *                           (au plus une fois toutes les 30 s).
+ *   - applyOta()          : télécharge la mise à jour puis recharge l'app.
+ *   - checkOta(true)      : vérifie et installe directement, sans attendre un clic.
+ *
+ * Une fois la mise à jour installée, l'app tourne sur le nouveau bundle :
+ * `available` repasse à false et le bouton disparaît jusqu'à la prochaine.
  */
-export function useOtaUpdate() {
-  const [available, setAvailable] = useState(false);
-  const [applying, setApplying] = useState(false);
-  const applyingRef = useRef(false);
+type OtaState = { available: boolean; applying: boolean; failed: boolean };
 
-  const apply = useCallback(async () => {
-    if (applyingRef.current) return;
-    applyingRef.current = true;
-    try {
-      setApplying(true);
-      await Updates.fetchUpdateAsync();
-      await Updates.reloadAsync();
-    } catch {
-      applyingRef.current = false;
-      setApplying(false);
+let state: OtaState = { available: false, applying: false, failed: false };
+let lastCheck = 0;
+let checking = false;
+const listeners = new Set<() => void>();
+const set = (patch: Partial<OtaState>) => {
+  state = { ...state, ...patch };
+  listeners.forEach((l) => l());
+};
+
+const enabled = () => Updates.isEnabled && !__DEV__;
+
+export async function applyOta() {
+  if (state.applying || !enabled()) return;
+  set({ applying: true, failed: false });
+  try {
+    await Updates.fetchUpdateAsync();
+    await Updates.reloadAsync(); // l'app redémarre ici sur la nouvelle version
+  } catch {
+    // Réseau coupé pendant le téléchargement : le bouton reste, on peut réessayer.
+    set({ applying: false, failed: true });
+  }
+}
+
+export async function checkOta(autoApply = false, force = false) {
+  if (!enabled() || checking || state.applying) return;
+  if (state.available) { if (autoApply) await applyOta(); return; }
+  const now = Date.now();
+  if (!force && now - lastCheck < 30_000) return;
+  lastCheck = now;
+  checking = true;
+  try {
+    const result = await Updates.checkForUpdateAsync();
+    if (result.isAvailable) {
+      set({ available: true });
+      if (autoApply) await applyOta();
     }
-  }, []);
+  } catch {
+    // Hors ligne : on réessaiera à la prochaine page / au prochain retour dans l'app.
+  } finally {
+    checking = false;
+  }
+}
 
-  const checkNow = useCallback(async (autoApply: boolean) => {
-    if (!Updates.isEnabled || __DEV__) return;
-    try {
-      const result = await Updates.checkForUpdateAsync();
-      setAvailable(result.isAvailable);
-      if (result.isAvailable && autoApply) await apply();
-    } catch {}
-  }, [apply]);
-
+export function useOtaUpdate() {
+  const [, tick] = useState(0);
   useEffect(() => {
-    checkNow(false);
-
-    const sub = AppState.addEventListener("change", (state) => {
-      // Retour au premier plan (ex: après le PlayStore) : on revérifie et on
-      // applique directement s'il y a un nouveau bundle, sans attendre un clic.
-      if (state === "active") checkNow(true);
-    });
-
-    return () => sub.remove();
-  }, [checkNow]);
-
-  return { available, applying, apply };
+    const l = () => tick((n) => n + 1);
+    listeners.add(l);
+    return () => { listeners.delete(l); };
+  }, []);
+  return { available: state.available, applying: state.applying, failed: state.failed, apply: applyOta };
 }

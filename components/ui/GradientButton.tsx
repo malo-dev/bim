@@ -174,7 +174,7 @@ const s = StyleSheet.create({
 
   text: {
     color: B.white,
-    fontFamily: "NexaLight",
+    fontFamily: "LatoLight",
     fontSize: 15,
     letterSpacing: 0.4,
     flex: 1,
@@ -187,7 +187,7 @@ const s = StyleSheet.create({
   },
   loadingText: {
     color: B.white,
-    fontFamily: "NexaLight",
+    fontFamily: "LatoLight",
     fontSize: 14, letterSpacing: 0.3,
   },
 });
