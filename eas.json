@@ -29,7 +29,8 @@
       "android": {
         "track": "production",
         "releaseStatus": "completed",
-        "changesNotSentForReview": false
+        "changesNotSentForReview": false,
+        "serviceAccountKeyPath": "./eas-submit-key-new.json"
       },
       "ios": {
         "language": "fr-FR",
