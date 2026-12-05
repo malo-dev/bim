@@ -1,7 +1,6 @@
 import { useBimPalette } from "@/components/bim/legacy";
 import { useTh } from "@/components/bim/theme";
 import { Ionicons } from "@expo/vector-icons";
-import * as Location from "expo-location";
 import { useFocusEffect, useRouter } from "expo-router";
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
@@ -23,8 +22,8 @@ import {
   useGetMyChauffeurQuery,
   useRegisterChauffeurMutation,
   useToggleOnlineMutation,
-  useUpdateChauffeurLocationMutation,
 } from "@/services/chauffeurService";
+import { useChauffeurTracking } from "@/hooks/useChauffeurTracking";
 import { useAcceptRideMutation, useDeclineRideMutation, useGetChauffeurActiveRideQuery, useGetChauffeurPendingOfferQuery } from "@/services/rideService";
 import { getSocket } from "@/services/socketService";
 
@@ -173,12 +172,11 @@ type RideOffer = {
 function OnlineToggle({ C, s, chauffeur, onChanged }: { C: typeof LIGHT; s: any; chauffeur: any; onChanged: () => void }) {
   const router = useRouter();
   const [toggleOnline, { isLoading: toggling }] = useToggleOnlineMutation();
-  const [updateLocation] = useUpdateChauffeurLocationMutation();
   const [acceptRide, { isLoading: accepting }] = useAcceptRideMutation();
   const [declineRide] = useDeclineRideMutation();
   const { data: activeRideData, refetch: refetchActive } = useGetChauffeurActiveRideQuery(undefined);
-  const watchRef = useRef<Location.LocationSubscription | null>(null);
-  const [gpsError, setGpsError] = useState("");
+  // Position partagée tant que le chauffeur est en ligne (suivi unique, voir le hook).
+  const { error: gpsError } = useChauffeurTracking(!!chauffeur.isOnline);
   const [offer, setOffer] = useState<RideOffer | null>(null);
   const countdownRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const [secondsLeft, setSecondsLeft] = useState(0);
@@ -255,31 +253,6 @@ function OnlineToggle({ C, s, chauffeur, onChanged }: { C: typeof LIGHT; s: any;
     declineRide(offer.rideNumber).catch(() => {});
     setOffer(null);
   };
-
-  useEffect(() => {
-    if (!isOnline) {
-      watchRef.current?.remove();
-      watchRef.current = null;
-      return;
-    }
-
-    (async () => {
-      const { status } = await Location.requestForegroundPermissionsAsync();
-      if (status !== "granted") {
-        setGpsError("Autorisation de localisation refusée — impossible de partager votre position.");
-        return;
-      }
-      setGpsError("");
-      watchRef.current = await Location.watchPositionAsync(
-        { accuracy: Location.Accuracy.High, timeInterval: 8000, distanceInterval: 25 },
-        (pos) => {
-          updateLocation({ latitude: pos.coords.latitude, longitude: pos.coords.longitude }).catch(() => {});
-        }
-      );
-    })();
-
-    return () => { watchRef.current?.remove(); watchRef.current = null; };
-  }, [isOnline]);
 
   const onToggle = async () => {
     try {

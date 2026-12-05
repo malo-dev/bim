@@ -9,12 +9,14 @@ import axios from "axios";
 import * as Location from "expo-location";
 import { useRouter } from "expo-router";
 import React, { useEffect, useMemo, useRef, useState } from "react";
-import { Alert, Animated, Easing, KeyboardAvoidingView, Linking, Platform, Pressable, ScrollView, View, useWindowDimensions } from "react-native";
+import { Alert, KeyboardAvoidingView, Linking, Pressable, ScrollView, View, useWindowDimensions } from "react-native";
 import { SvgXml } from "react-native-svg";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { API_URL_BASE } from "@/constants/api";
 import { BimIcon } from "@/components/bim/icons";
-import { carConfort, carConfortCard, carEco, carEcoCard, taxiMapFor } from "@/components/bim/illustrations";
+import { carConfort, carConfortCard, carEco, carEcoCard } from "@/components/bim/illustrations";
+import LiveMap, { type RouteInfo } from "@/components/transport/LiveMap";
+import { useRideRoom } from "@/hooks/useRideRoom";
 import { ec, useTh } from "@/components/bim/theme";
 import {
   Appear, BLogo, BimBackground, Float, Glass, Glow, Header, Ink, PillButton, PressScale, Pulse, RoundButton,
@@ -22,9 +24,8 @@ import {
 } from "@/components/bim/ui";
 import {
   useCancelRideMutation, useEstimateRideMutation, useGetAvailableChauffeursQuery, useGetMyActiveRideQuery, useGetRideByNumberQuery,
-  useGetTiersQuery, useOfferRideToChauffeurMutation, useRateRideMutation, useRequestRideMutation, useStartRideMutation,
+  useEnsureDispatchMutation, useGetTiersQuery, useOfferRideToChauffeurMutation, useRateRideMutation, useRequestRideMutation, useStartRideMutation,
 } from "@/services/rideService";
-import { getSocket } from "@/services/socketService";
 import { useGetUserByIdQuery } from "@/services/userService";
 
 type Tier = { tierKey: string; label: string; perKm: number; seats: number; etaMin?: number; description?: string };
@@ -36,19 +37,6 @@ const DESC: Record<string, string> = {
   moto: "Anti-bouchons et rapide pour aller à l'essentiel.",
 };
 const isBig = (k: string) => k === "confort" || k === "van";
-
-/* Échantillonnage du trajet de la carte (chauffeur → toi). */
-function routePoints() {
-  const cubic = (p0: number[], p1: number[], p2: number[], p3: number[], t: number) => {
-    const u = 1 - t;
-    return [0, 1].map((i) => u * u * u * p0[i] + 3 * u * u * t * p1[i] + 3 * u * t * t * p2[i] + t * t * t * p3[i]);
-  };
-  const pts: number[][] = [];
-  for (let i = 0; i <= 12; i++) pts.push(cubic([320, 140], [300, 230], [290, 280], [190, 330], i / 12));
-  for (let i = 1; i <= 12; i++) pts.push(cubic([190, 330], [90, 380], [120, 470], [60, 560], i / 12));
-  return pts;
-}
-const PTS = routePoints();
 
 export default function TaxiScreen() {
   const th = useTh();
@@ -118,11 +106,12 @@ export default function TaxiScreen() {
     if (skipGeo.current) { skipGeo.current = false; return; }
     const t = setTimeout(async () => {
       try {
-        const res = await axios.get(`${API_URL_BASE}/transport/autocomplete`, { params: { input: dest.trim() } });
+        // lat/lng : le serveur cherche les adresses autour du passager (et non à Kinshasa).
+        const res = await axios.get(`${API_URL_BASE}/transport/autocomplete`, { params: { input: dest.trim(), lat: pickup?.lat, lng: pickup?.lng } });
         setSuggest((res.data?.data || []).slice(0, 4));
       } catch { setSuggest([]); }
       try {
-        const g = await axios.get(`${API_URL_BASE}/transport/geocode`, { params: { address: dest.trim() } });
+        const g = await axios.get(`${API_URL_BASE}/transport/geocode`, { params: { address: dest.trim(), lat: pickup?.lat, lng: pickup?.lng } });
         setDestCoords({ lat: g.data.data.lat, lng: g.data.data.lng });
       } catch { setDestCoords(null); }
     }, 500);
@@ -159,7 +148,25 @@ export default function TaxiScreen() {
   const { data: rideData, refetch: refetchRide } = useGetRideByNumberQuery(rideNumber as any, { skip: !rideNumber, pollingInterval: 5000 });
   const ride = rideData?.data;
   const status: string = ride?.status ?? (rideNumber ? "searching" : "");
-  const { data: chData, isFetching: chLoading, refetch: refetchCh } = useGetAvailableChauffeursQuery(rideNumber as any, { skip: !rideNumber || status !== "searching", pollingInterval: 8000 });
+  /* Attribution automatique (comme Uber / Bolt) : le serveur propose la course
+   * au chauffeur le plus proche, puis au suivant s'il refuse. L'app relance la
+   * recherche tant que la course est « en recherche » (utile si le serveur a
+   * redémarré). `manual` : serveur pas encore à jour → ancienne liste au choix. */
+  const [ensureDispatch] = useEnsureDispatchMutation();
+  const [manual, setManual] = useState(false);
+  const [phase, setPhase] = useState<"offering" | "waiting" | null>(null);
+  useEffect(() => {
+    if (!rideNumber || status !== "searching" || manual) return;
+    const kick = () => ensureDispatch(rideNumber).unwrap().catch((e: any) => {
+      if (e?.status === 404 && !e?.data?.message) setManual(true);
+    });
+    kick();
+    const t = setInterval(kick, 8000);
+    return () => clearInterval(t);
+  }, [rideNumber, status, manual]);
+  useEffect(() => { setPhase(null); }, [rideNumber, status]);
+
+  const { data: chData, isFetching: chLoading, refetch: refetchCh } = useGetAvailableChauffeursQuery(rideNumber as any, { skip: !rideNumber || status !== "searching" || !manual, pollingInterval: 8000 });
   const chauffeurs: any[] = chData?.data ?? [];
   // Offre en attente (aussi après une reprise : le serveur marque `pending`).
   const waitingId: number | null = offeredTo ?? chauffeurs.find((c) => c.pending)?.chauffeurId ?? null;
@@ -192,14 +199,17 @@ export default function TaxiScreen() {
     return () => clearTimeout(t);
   }, [offeredTo, offerLeft]);
 
-  useEffect(() => {
-    if (!rideNumber) return;
-    const socket = getSocket();
-    // Rejoint la « salle » de la course : sans ça, les changements d'état
-    // (refus, acceptation…) n'arrivaient que par le rafraîchissement toutes les 5 s.
-    socket?.emit("track_ride", rideNumber);
-    const h = (p: any) => {
-      if (p?.rideNumber && p.rideNumber !== rideNumber) return;
+  /* Temps réel : statut de la course + position du chauffeur sur la carte */
+  const [carPos, setCarPos] = useState<{ lat: number; lng: number } | null>(null);
+  // Compteur (km + prix) en direct une fois la course démarrée.
+  const [liveTrip, setLiveTrip] = useState<{ distanceKm: number; fare: number } | null>(null);
+  // Distance / durée restantes calculées par la carte sur l'itinéraire réel.
+  const [route, setRoute] = useState<RouteInfo | null>(null);
+  const [sheetH, setSheetH] = useState(260);
+
+  useRideRoom(rideNumber, {
+    onStatus: (p) => {
+      if (p?.status === "searching" && p?.dispatch) { setPhase(p.dispatch); return; }
       if (p?.status === "searching") {
         setOfferedTo((prev) => {
           if (prev) setOfferNote(p?.reason ? `${p.reason}. Choisis un autre chauffeur.` : "Le chauffeur n'est pas disponible. Choisis-en un autre.");
@@ -208,10 +218,20 @@ export default function TaxiScreen() {
         refetchCh();
       }
       refetchRide();
-    };
-    socket?.on("ride:status_updated", h);
-    return () => { socket?.off("ride:status_updated", h); };
-  }, [rideNumber]);
+    },
+    onLocation: (p) => {
+      setCarPos({ lat: Number(p.latitude), lng: Number(p.longitude) });
+      if (p.distanceKm != null && p.liveFare != null) setLiveTrip({ distanceKm: Number(p.distanceKm), fare: Number(p.liveFare) });
+    },
+  });
+  // Filet de sécurité si le temps réel est coupé : la position du chauffeur
+  // revient aussi avec le rafraîchissement de la course (toutes les 5 s).
+  useEffect(() => { setCarPos(null); setLiveTrip(null); setRoute(null); }, [rideNumber]);
+  const polledLat = ride?.chauffeur?.latitude, polledLng = ride?.chauffeur?.longitude;
+  useEffect(() => {
+    if (polledLat != null && polledLng != null) setCarPos({ lat: Number(polledLat), lng: Number(polledLng) });
+  }, [polledLat, polledLng, rideNumber]);
+  useEffect(() => { setRoute(null); if (status !== "in_progress") setLiveTrip(null); }, [status]);
   useEffect(() => { if (status && status !== "searching") { setOfferedTo(null); setOfferNote(null); } }, [status]);
 
   const doStart = async () => {
@@ -233,7 +253,7 @@ export default function TaxiScreen() {
       const res: any = await requestRide({
         pickupAddress: "Ma position actuelle", destinationAddress: dest.trim(),
         pickupLat: pickup?.lat, pickupLng: pickup?.lng, destinationLat: destCoords?.lat, destinationLng: destCoords?.lng,
-        vehicleTier: car.tierKey, paymentMethod: "wallet",
+        vehicleTier: car.tierKey, paymentMethod: "wallet", autoDispatch: true,
       }).unwrap();
       setOfferedTo(null); setOfferNote(null); setStars(0);
       setRideNumber(res.data.rideNumber);
@@ -279,16 +299,7 @@ export default function TaxiScreen() {
     if (rideNumber) { try { await rateRide({ rideNumber, stars: n }).unwrap(); } catch {} }
   };
 
-  /* Animation du taxi sur la carte */
-  const drive = useRef(new Animated.Value(0)).current;
   const found = ["accepted", "arriving", "in_progress"].includes(status);
-  useEffect(() => {
-    if (!found) { drive.setValue(0); return; }
-    Animated.timing(drive, { toValue: 1, duration: 9000, easing: Easing.linear, useNativeDriver: true }).start();
-  }, [found]);
-  const inR = PTS.map((_, i) => i / (PTS.length - 1));
-  const carX = drive.interpolate({ inputRange: inR, outputRange: PTS.map((p) => p[0] * W / 390 - 17) });
-  const carY = drive.interpolate({ inputRange: inR, outputRange: PTS.map((p) => p[1] * H / 844 - 10) });
 
   const est = priceOf(car?.tierKey);
   const km = estimate?.distanceKm;
@@ -301,8 +312,8 @@ export default function TaxiScreen() {
         <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between" }}>
           <RoundButton icon="back" label="Retour à l'accueil" onPress={() => router.back()} />
           <PressScale onPress={() => router.push("/transport/historique" as any)} accessibilityLabel="Mes courses" style={{ flexDirection: "row", alignItems: "center", gap: 6 }}>
-            <BimIcon name="pin" size={16} color={th.fg} />
-            <T size={14}>Bunia</T>
+            <BimIcon name="clock" size={16} color={th.fg} />
+            <T size={14}>Mes courses</T>
           </PressScale>
           <BLogo />
         </View>
@@ -422,25 +433,43 @@ export default function TaxiScreen() {
   const ch = ride?.chauffeur;
   const chName = ch?.fullname || ch?.user?.username || "Ton chauffeur";
   const chCar = [ch?.vehicleMake, ch?.vehicleModel, ch?.vehicleColor].filter(Boolean).join(" ") || car?.label;
-  const eta = status === "in_progress" ? "Course en cours" : status === "arriving" ? "Ton chauffeur est là" : `~ ${ride?.durationMin ? Math.max(2, Math.round(ride.durationMin / 3)) : car?.etaMin ?? 5} min`;
-  const fare = ride?.finalFare ?? ride?.estimatedFare ?? est;
+  // Temps restant réel (itinéraire du chauffeur) ; à défaut, l'estimation de départ.
+  const legWanted = status === "in_progress" ? "to_dest" : "to_pickup";
+  const live = route && route.leg === legWanted ? route : null;
+  const eta = status === "arriving" ? "Ton chauffeur est là"
+    : status === "in_progress" ? (live ? `Arrivée dans ${live.durationMin} min` : "Course en cours")
+    : live ? `Arrive dans ${live.durationMin} min`
+    : `~ ${ride?.durationMin ? Math.max(2, Math.round(ride.durationMin / 3)) : car?.etaMin ?? 5} min`;
+  const etaSub = status === "arriving" ? "Rejoins-le au point de départ"
+    : status === "in_progress" ? (live ? `${live.distanceKm} km restants · Bonne route avec BIMNEXT` : "Bonne route avec BIMNEXT")
+    : live ? `Ton chauffeur est à ${live.distanceKm} km` : "Ton chauffeur arrive";
+  const fare = ride?.finalFare ?? liveTrip?.fare ?? ride?.estimatedFare ?? est;
+  const num = (v: any) => (v != null && v !== "" ? Number(v) : null);
 
   const renderRide = () => (
     <View style={{ flex: 1, backgroundColor: th.base }}>
-      <SvgXml xml={taxiMapFor(th.base)} width={W} height={H} preserveAspectRatio="none" style={{ position: "absolute", top: 0, left: 0 }} />
-      {found && (
-        <Animated.View style={{ position: "absolute", top: 0, left: 0, transform: [{ translateX: carX }, { translateY: carY }] }}>
-          <View style={{ width: 34, height: 20, borderRadius: 6, backgroundColor: "#FFFFFF", borderWidth: 2, borderColor: "#1E2125", flexDirection: "row", justifyContent: "space-between", paddingHorizontal: 4, alignItems: "center" }}>
-            <View style={{ width: 8, height: 10, borderRadius: 2, backgroundColor: "#1E2125" }} />
-            <View style={{ width: 8, height: 10, borderRadius: 2, backgroundColor: "#1E2125" }} />
-          </View>
-        </Animated.View>
-      )}
+      {/* Vraie carte en direct : départ, destination, itinéraire et voiture du chauffeur. */}
+      <LiveMap
+        style={{ position: "absolute", top: 0, left: 0, width: W, height: H }}
+        dark={!th.light}
+        status={status}
+        pickupLat={num(ride?.pickupLat) ?? pickup?.lat}
+        pickupLng={num(ride?.pickupLng) ?? pickup?.lng}
+        destLat={num(ride?.destinationLat) ?? destCoords?.lat}
+        destLng={num(ride?.destinationLng) ?? destCoords?.lng}
+        chauffeurLat={found ? carPos?.lat : null}
+        chauffeurLng={found ? carPos?.lng : null}
+        padTop={insets.top + 96}
+        padBottom={sheetH + insets.bottom + 16}
+        onRoute={setRoute}
+      />
       <View style={{ position: "absolute", top: 28 + insets.top, left: 20, right: 20, flexDirection: "row", alignItems: "center", gap: 12 }}>
         <RoundButton icon="back" label="Retour à l'accueil" variant="ink" onPress={() => router.replace("/(tabs)" as any)} />
         <View style={{ flex: 1, paddingVertical: 12, paddingHorizontal: 16, borderRadius: 22, backgroundColor: th.accent }}>
           {found ? (
-            <><T w="bold" size={17} color={th.onAccent}>{eta}</T><T size={12} color={th.onAccent} style={{ opacity: 0.6 }}>{status === "in_progress" ? "Bonne route avec BIMNEXT" : "Ton chauffeur arrive"}</T></>
+            <><T w="bold" size={17} color={th.onAccent} numberOfLines={1}>{eta}</T><T size={12} color={th.onAccent} numberOfLines={1} style={{ opacity: 0.6 }}>{etaSub}</T></>
+          ) : !manual ? (
+            <><T w="bold" size={17} color={th.onAccent} numberOfLines={1}>Recherche de ton chauffeur…</T><T size={12} color={th.onAccent} numberOfLines={1} style={{ opacity: 0.6 }}>{phase === "offering" ? "Un chauffeur proche a reçu ta demande" : phase === "waiting" ? "Chauffeurs occupés, on réessaie" : `On contacte le plus proche · ${car?.label ?? ""}`}</T></>
           ) : (
             waitingId
               ? <><T w="bold" size={17} color={th.onAccent} numberOfLines={1}>En attente de {waitingCh?.username ?? "ton chauffeur"}…</T><T size={12} color={th.onAccent} style={{ opacity: 0.6 }}>{offerLeft > 0 ? `Réponse sous ${offerLeft} s` : "Réponse imminente"}</T></>
@@ -450,14 +479,15 @@ export default function TaxiScreen() {
       </View>
 
       {!found && (
-        <View style={{ position: "absolute", top: 290 * H / 844, alignSelf: "center", width: 180, height: 180, alignItems: "center", justifyContent: "center" }}>
-          <Pulse size={180} radar />
-          <Pulse size={180} radar delay={800} />
-          <Ink size={72} icon="taxi" iconSize={32} />
+        <View pointerEvents="none" style={{ position: "absolute", top: insets.top + 110, alignSelf: "center", width: 120, height: 120, alignItems: "center", justifyContent: "center" }}>
+          <Pulse size={120} radar />
+          <Pulse size={120} radar delay={800} />
+          <Ink size={52} icon="taxi" iconSize={24} />
         </View>
       )}
 
-      <View style={{ position: "absolute", left: 12, right: 12, bottom: 16 + insets.bottom, padding: 16, borderRadius: 30, backgroundColor: th.ink }}>
+      <View onLayout={(e) => setSheetH(Math.round(e.nativeEvent.layout.height))}
+        style={{ position: "absolute", left: 12, right: 12, bottom: 16 + insets.bottom, padding: 16, borderRadius: 30, backgroundColor: th.ink }}>
         {found ? (
           <Appear kind="page" style={{ flexDirection: "row", alignItems: "center", gap: 12 }}>
             <View style={{ width: 54, height: 54, borderRadius: 27, backgroundColor: th.accent, alignItems: "center", justifyContent: "center" }}>
@@ -476,6 +506,15 @@ export default function TaxiScreen() {
               <BimIcon name="phone" size={18} color={th.onAccent} />
             </PressScale>
           </Appear>
+        ) : !manual ? (
+          <View accessibilityRole="alert">
+            <T w="bold" size={16} color={th.onInk}>{phase === "waiting" ? "Tous les chauffeurs sont occupés" : "On te trouve un chauffeur"}</T>
+            <T size={13} color={th.onInkMuted} style={{ marginTop: 4, lineHeight: 19 }}>
+              {phase === "offering" ? "Le chauffeur le plus proche a reçu ta demande. Il a 15 secondes pour répondre, sinon elle passe au suivant."
+                : phase === "waiting" ? "On relance la recherche toutes les quelques secondes. Tu peux patienter ou annuler."
+                : "Ta demande est envoyée au chauffeur le plus proche de toi. Tu n'as rien à faire."}
+            </T>
+          </View>
         ) : (
           <View>
             {!!offerNote && (
@@ -531,9 +570,9 @@ export default function TaxiScreen() {
             <View><T size={12} color={th.onInkMuted}>Arrivée</T><T w="bold" size={15} color={th.onInk} numberOfLines={2}>{ride?.destinationAddress ?? dest}</T></View>
           </View>
           <View style={{ alignItems: "flex-end" }}>
-            <T size={12} color={th.onInkMuted}>Estimation</T>
+            <T size={12} color={th.onInkMuted}>{liveTrip ? "Compteur" : "Estimation"}</T>
             <T w="bold" size={18} color={th.onInk}>{fare != null ? ec(fare) : "…"} EC</T>
-            <T size={12} color={th.onInkMuted}>{(ride?.distanceKm ?? km) != null ? `${ride?.distanceKm ?? km} km · ` : ""}{car ? ec(car.perKm) : ""} EC/km</T>
+            <T size={12} color={th.onInkMuted}>{(liveTrip?.distanceKm ?? ride?.distanceKm ?? km) != null ? `${liveTrip?.distanceKm ?? ride?.distanceKm ?? km} km · ` : ""}{car ? ec(car.perKm) : ""} EC/km</T>
           </View>
         </View>
         {status === "arriving" && (

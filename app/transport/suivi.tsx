@@ -16,7 +16,7 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import { useAppTheme } from "@/app/_layout";
 import { API_URL_BASE } from "@/constants/api";
 import { useGetRideByNumberQuery, useCancelRideMutation, useStartRideMutation } from "@/services/rideService";
-import { getSocket } from "@/services/socketService";
+import { useRideRoom } from "@/hooks/useRideRoom";
 import LiveMap from "@/components/transport/LiveMap";
 
 const LIGHT = {
@@ -66,25 +66,20 @@ export default function SuiviCourseScreen() {
   // démarré la course (voir chauffeur.controller.updateLocation côté serveur).
   const [liveTrip, setLiveTrip] = useState<{ distanceKm: number; fare: number } | null>(null);
 
-  useEffect(() => {
-    if (!rideNumber) return;
-    const socket = getSocket();
-    if (!socket) return;
-    socket.emit("track_ride", rideNumber);
-    const handler = () => refetch();
-    const onLocation = (payload: { latitude: number; longitude: number; distanceKm?: number; liveFare?: number }) => {
-      setChauffeurPos({ lat: payload.latitude, lng: payload.longitude });
+  useRideRoom(rideNumber, {
+    onStatus: () => refetch(),
+    onLocation: (payload) => {
+      setChauffeurPos({ lat: Number(payload.latitude), lng: Number(payload.longitude) });
       if (payload.distanceKm != null && payload.liveFare != null) {
         setLiveTrip({ distanceKm: payload.distanceKm, fare: payload.liveFare });
       }
-    };
-    socket.on("ride:status_updated", handler);
-    socket.on("ride:chauffeur_location", onLocation);
-    return () => {
-      socket.off("ride:status_updated", handler);
-      socket.off("ride:chauffeur_location", onLocation);
-    };
-  }, [rideNumber]);
+    },
+  });
+  // Filet de sécurité si le temps réel est coupé : position rafraîchie avec la course.
+  const polledLat = data?.data?.chauffeur?.latitude, polledLng = data?.data?.chauffeur?.longitude;
+  useEffect(() => {
+    if (polledLat != null && polledLng != null) setChauffeurPos({ lat: Number(polledLat), lng: Number(polledLng) });
+  }, [polledLat, polledLng]);
 
   useEffect(() => {
     if (ride?.status === "completed") {
@@ -125,6 +120,9 @@ export default function SuiviCourseScreen() {
       <View style={s.mapWrap}>
         <LiveMap
           style={StyleSheet.absoluteFill}
+          dark={isDark}
+          status={ride?.status}
+          padTop={44}
           pickupLat={ride?.pickupLat ? Number(ride.pickupLat) : null}
           pickupLng={ride?.pickupLng ? Number(ride.pickupLng) : null}
           destLat={ride?.destinationLat ? Number(ride.destinationLat) : null}

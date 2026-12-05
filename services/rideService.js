@@ -50,6 +50,12 @@ export const rideApi = createApi({
       invalidatesTags: ["ride"],
     }),
 
+    // Attribution automatique : (re)lance la recherche du chauffeur le plus
+    // proche. Sans effet si elle tourne déjà côté serveur.
+    ensureDispatch: builder.mutation({
+      query: (rideNumber) => ({ url: `/ride/${rideNumber}/dispatch`, method: "POST" }),
+    }),
+
     getRideByNumber: builder.query({
       query: (rideNumber) => ({ url: `/ride/${rideNumber}`, method: "GET" }),
       providesTags: ["ride"],
@@ -130,6 +136,7 @@ export const {
   useRequestRideMutation,
   useGetAvailableChauffeursQuery,
   useOfferRideToChauffeurMutation,
+  useEnsureDispatchMutation,
   useGetRideByNumberQuery,
   useGetUserRidesQuery,
   useGetMyActiveRideQuery,

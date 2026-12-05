@@ -68,6 +68,21 @@ export default function HistoriqueCoursesScreen() {
                     <T w="bold" size={14} numberOfLines={1}>{r.destinationAddress || "Destination"}</T>
                   </View>
                 </View>
+                {(r.chauffeur || r.distanceKm != null) && (
+                  <T size={12} color={th.muted} numberOfLines={1} style={{ marginTop: 10 }}>
+                    {[r.chauffeur ? (r.chauffeur.fullname || r.chauffeur.user?.username || "Chauffeur") : null, r.chauffeur?.plateNumber, r.distanceKm != null ? `${Number(r.distanceKm).toFixed(1)} km` : null, r.status === "completed" ? (r.paymentStatus === "paid" ? "Payée en EC" : "Payée en espèces") : null].filter(Boolean).join(" · ")}
+                  </T>
+                )}
+                {r.status === "cancelled" && !!r.cancelReason && (
+                  <T size={12} color={th.muted} numberOfLines={2} style={{ marginTop: 6 }}>{r.cancelReason}</T>
+                )}
+                {["searching", "accepted", "arriving", "in_progress"].includes(r.status) && (
+                  <PressScale onPress={() => router.push(taxiHref as any)} accessibilityLabel="Suivre la course"
+                    style={{ marginTop: 12, height: 42, borderRadius: 21, backgroundColor: th.accent, flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 8 }}>
+                    <BimIcon name="route" size={16} color={th.onAccent} strokeWidth={2} />
+                    <T w="bold" size={14} color={th.onAccent}>Suivre la course sur la carte</T>
+                  </PressScale>
+                )}
                 {r.status === "completed" && (
                   <PressScale onPress={() => router.push(taxiHref as any)} accessibilityLabel="Commander à nouveau"
                     style={{ marginTop: 12, height: 42, borderRadius: 21, backgroundColor: th.accent, flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 8 }}>

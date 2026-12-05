@@ -13,11 +13,14 @@ import {
   TextInput,
   TouchableOpacity,
   View,
+  useWindowDimensions,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useAppTheme } from "@/app/_layout";
 import { API_URL_BASE } from "@/constants/api";
-import LiveMap from "@/components/transport/LiveMap";
+import LiveMap, { type RouteInfo } from "@/components/transport/LiveMap";
+import { useChauffeurTracking } from "@/hooks/useChauffeurTracking";
+import { useRideRoom } from "@/hooks/useRideRoom";
 import {
   useGetRideByNumberQuery,
   useArrivedRideMutation,
@@ -25,7 +28,6 @@ import {
   useCancelRideByChauffeurMutation,
   useStartRideMutation,
 } from "@/services/rideService";
-import { getSocket } from "@/services/socketService";
 
 const LIGHT = {
   bg: "#F8FAFC", canvas: "#EEF2F8",
@@ -54,6 +56,7 @@ export default function CourseEnCoursScreen() {
   const s = useMemo(() => mkS(C), [isDark]);
   const router = useRouter();
   const { rideNumber } = useLocalSearchParams<{ rideNumber: string }>();
+  const { height: winH } = useWindowDimensions();
 
   const { data, refetch } = useGetRideByNumberQuery(rideNumber, { skip: !rideNumber, pollingInterval: 8000 });
   const [arrivedRide, { isLoading: arriving }] = useArrivedRideMutation();
@@ -67,26 +70,39 @@ export default function CourseEnCoursScreen() {
   // pendant que la course est "in_progress" (voir chauffeur.controller.updateLocation).
   const [liveTrip, setLiveTrip] = useState<{ distanceKm: number; fare: number } | null>(null);
 
-  useEffect(() => {
-    if (!rideNumber) return;
-    const socket = getSocket();
-    if (!socket) return;
-    socket.emit("track_ride", rideNumber);
-    const handler = () => refetch();
-    const onLocation = (payload: any) => {
-      if (payload?.distanceKm != null && payload?.liveFare != null) {
+  useRideRoom(rideNumber, {
+    onStatus: () => refetch(),
+    onLocation: (payload) => {
+      if (payload.distanceKm != null && payload.liveFare != null) {
         setLiveTrip({ distanceKm: payload.distanceKm, fare: payload.liveFare });
       }
-    };
-    socket.on("ride:status_updated", handler);
-    socket.on("ride:chauffeur_location", onLocation);
-    return () => {
-      socket.off("ride:status_updated", handler);
-      socket.off("ride:chauffeur_location", onLocation);
-    };
-  }, [rideNumber]);
+    },
+  });
 
   useEffect(() => { if (ride?.status !== "in_progress") setLiveTrip(null); }, [ride?.status]);
+
+  // Ma position en direct : affichée sur la carte et envoyée au passager. Le
+  // suivi tourne ici aussi (pas seulement dans l'Espace Chauffeur) pour que la
+  // course reste suivie même si cet écran a été ouvert directement.
+  const live = ["accepted", "arriving", "in_progress"].includes(ride?.status);
+  const { pos: myPos, error: gpsError } = useChauffeurTracking(live);
+
+  // Distance / durée restantes jusqu'au prochain point, calculées par la carte.
+  const [route, setRoute] = useState<RouteInfo | null>(null);
+  const toDest = ride?.status === "in_progress";
+  const wantedLeg = toDest ? "to_dest" : "to_pickup";
+  useEffect(() => { setRoute(null); }, [wantedLeg]);
+
+  // Guidage vocal virage par virage : on ouvre Google Maps sur le prochain point.
+  const openNavigation = () => {
+    const lat = toDest ? ride?.destinationLat : ride?.pickupLat;
+    const lng = toDest ? ride?.destinationLng : ride?.pickupLng;
+    const address = toDest ? ride?.destinationAddress : ride?.pickupAddress;
+    const target = lat && lng ? `${lat},${lng}` : address;
+    if (!target) return;
+    Linking.openURL(`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(target)}&travelmode=driving&dir_action=navigate`)
+      .catch(() => Alert.alert("Navigation", "Impossible d'ouvrir Google Maps sur ce téléphone."));
+  };
 
   useEffect(() => {
     if (ride?.status === "completed") {
@@ -134,15 +150,37 @@ export default function CourseEnCoursScreen() {
         </View>
       </SafeAreaView>
 
-      <View style={s.mapWrap}>
+      <View style={[s.mapWrap, { height: Math.round(winH * 0.42) }]}>
         <LiveMap
           style={StyleSheet.absoluteFill}
+          dark={isDark}
+          status={ride?.status}
           pickupLat={ride?.pickupLat ? Number(ride.pickupLat) : null}
           pickupLng={ride?.pickupLng ? Number(ride.pickupLng) : null}
           destLat={ride?.destinationLat ? Number(ride.destinationLat) : null}
           destLng={ride?.destinationLng ? Number(ride.destinationLng) : null}
+          chauffeurLat={myPos?.lat}
+          chauffeurLng={myPos?.lng}
+          padTop={44}
+          padBottom={56}
+          onRoute={(r) => { if (r.leg === wantedLeg) setRoute(r); }}
         />
+        {live && (
+          <View style={s.etaChip} pointerEvents="none">
+            <Ionicons name={toDest ? "flag" : "person"} size={13} color="#fff" />
+            <Text style={s.etaChipText}>
+              {route ? `${toDest ? "Destination" : "Passager"} · ${route.durationMin} min · ${route.distanceKm} km` : myPos ? "Calcul de l'itinéraire…" : "Recherche de ta position GPS…"}
+            </Text>
+          </View>
+        )}
+        {live && (
+          <TouchableOpacity style={s.navBtn} onPress={openNavigation} activeOpacity={0.88} accessibilityLabel="Ouvrir la navigation Google Maps">
+            <Ionicons name="navigate" size={15} color="#fff" />
+            <Text style={s.navBtnText}>Naviguer</Text>
+          </TouchableOpacity>
+        )}
       </View>
+      {!!gpsError && <Text style={s.gpsError}>{gpsError}</Text>}
 
       <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingBottom: 30 }}>
         <View style={s.sheet}>
@@ -233,7 +271,12 @@ function mkS(C: typeof LIGHT) { return StyleSheet.create({
   topBar: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", paddingHorizontal: 20, paddingVertical: 12 },
   title: { fontFamily: "NexaBold", fontSize: 16, color: C.text, flex: 1, textAlign: "center" },
 
-  mapWrap: { height: 200, marginHorizontal: 20, borderRadius: 24, overflow: "hidden", backgroundColor: C.canvas },
+  mapWrap: { height: 300, marginHorizontal: 12, borderRadius: 24, overflow: "hidden", backgroundColor: C.canvas },
+  etaChip: { position: "absolute", top: 12, left: 12, right: 12, alignSelf: "flex-start", flexDirection: "row", alignItems: "center", gap: 6, backgroundColor: C.primary, borderRadius: 20, paddingHorizontal: 12, paddingVertical: 8 },
+  etaChipText: { fontFamily: "NexaBold", fontSize: 12, color: "#fff", flexShrink: 1 },
+  navBtn: { position: "absolute", left: 12, bottom: 12, flexDirection: "row", alignItems: "center", gap: 6, height: 40, paddingHorizontal: 16, borderRadius: 20, backgroundColor: "#0F172A" },
+  navBtnText: { fontFamily: "NexaBold", fontSize: 13, color: "#fff" },
+  gpsError: { fontFamily: "NexaLight", fontSize: 12, color: C.red, textAlign: "center", marginTop: 8, marginHorizontal: 20 },
 
   sheet: { padding: 20, gap: 14 },
   statusRow: { flexDirection: "row", alignItems: "center", gap: 8 },

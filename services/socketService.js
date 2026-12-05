@@ -12,7 +12,14 @@ let socket = null;
  */
 export const connectSocket = (userId) => {
   if (socket?.connected) {
-    socket.emit('join', String(userId));
+    if (userId) socket.emit('join', String(userId));
+    return socket;
+  }
+  // Connexion déjà lancée mais pas encore établie : on la réutilise. Avant, un
+  // deuxième socket était créé — les écrans déjà abonnés au premier (suivi de
+  // course, offres chauffeur) restaient branchés sur une connexion orpheline.
+  if (socket) {
+    if (userId) socket.once('connect', () => socket?.emit('join', String(userId)));
     return socket;
   }
 
