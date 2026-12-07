@@ -155,6 +155,9 @@ export default function CourseEnCoursScreen() {
           style={StyleSheet.absoluteFill}
           dark={isDark}
           status={ride?.status}
+          pickupLabel={passenger ? (passenger.fullname || (passenger.username && !String(passenger.username).startsWith("quick_") ? passenger.username : "") || "Client") : null}
+          destLabel="Arrivée"
+          carLabel="Vous"
           pickupLat={ride?.pickupLat ? Number(ride.pickupLat) : null}
           pickupLng={ride?.pickupLng ? Number(ride.pickupLng) : null}
           destLat={ride?.destinationLat ? Number(ride.destinationLat) : null}

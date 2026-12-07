@@ -24,6 +24,10 @@ type Props = {
   chauffeurLng?: number | null;
   /** Statut de la course : choisit le tronçon tracé (voir RouteInfo.leg). */
   status?: string | null;
+  /** Étiquettes affichées sur la carte au-dessus du départ, de l'arrivée et du véhicule (ex. nom du client). */
+  pickupLabel?: string | null;
+  destLabel?: string | null;
+  carLabel?: string | null;
   dark?: boolean;
   /** Hauteur (dp) masquée par l'interface en haut / en bas : la carte cadre le trajet dans la zone visible. */
   padTop?: number;
@@ -35,7 +39,7 @@ type Props = {
 const point = (lat?: number | null, lng?: number | null) =>
   lat != null && lng != null && Number.isFinite(Number(lat)) && Number.isFinite(Number(lng)) ? { lat: Number(lat), lng: Number(lng) } : null;
 
-export default function LiveMap({ pickupLat, pickupLng, destLat, destLng, chauffeurLat, chauffeurLng, status, dark, padTop, padBottom, onRoute, style }: Props) {
+export default function LiveMap({ pickupLat, pickupLng, destLat, destLng, chauffeurLat, chauffeurLng, status, pickupLabel, destLabel, carLabel, dark, padTop, padBottom, onRoute, style }: Props) {
   const webRef = useRef<{ injectJavaScript: (js: string) => void } | null>(null);
   const ready = useRef(false);
   const onRouteRef = useRef(onRoute);
@@ -52,9 +56,12 @@ export default function LiveMap({ pickupLat, pickupLng, destLat, destLng, chauff
     dest: point(destLat, destLng),
     car: point(chauffeurLat, chauffeurLng),
     status: status ?? "",
+    pickupLabel: pickupLabel ?? "",
+    destLabel: destLabel ?? "",
+    carLabel: carLabel ?? "",
     padTop: Math.round(padTop ?? 50),
     padBottom: Math.round(padBottom ?? 50),
-  }), [pickupLat, pickupLng, destLat, destLng, chauffeurLat, chauffeurLng, status, padTop, padBottom]);
+  }), [pickupLat, pickupLng, destLat, destLng, chauffeurLat, chauffeurLng, status, pickupLabel, destLabel, carLabel, padTop, padBottom]);
 
   const stateRef = useRef(state);
   const push = () => {

@@ -10,11 +10,19 @@ import { BimIcon } from "@/components/bim/icons";
 import { F, ec, useTh } from "@/components/bim/theme";
 import { AmountChips, Appear, BimBackground, Glass, Header, Ink, PillButton, PressScale, SectionLabel, SlideButton, StatusOverlay, Swap, T, TextField } from "@/components/bim/ui";
 import { useCreateTransfertMutation } from "@/services/tsxService";
-import { useGetAllUsersQuery, useGetUserByIdQuery } from "@/services/userService";
+import { useGetAllUsersQuery, useGetUserByIdQuery, useSearchMembersQuery } from "@/services/userService";
 import { normalizeDecimal } from "@/utils/normalizeDecimal.util";
 
-type Member = { id: string | number; username: string; telephone?: string; accountNumber?: string };
-const display = (u: Member) => (u.username && !u.username.startsWith("quick_") ? u.username : u.telephone || `Membre ${u.accountNumber ?? u.id}`);
+// Destinataire : uniquement le nom et le numéro de compte BIMNEXT — jamais le
+// téléphone ni l'e-mail d'un autre membre.
+type Member = { id: string | number; name?: string | null; username?: string | null; fullname?: string | null; accountNumber?: string | null };
+const safeName = (v?: string | null) => {
+  const t = String(v ?? "").trim();
+  if (!t || t.startsWith("quick_") || t.includes("@") || /^[+ds().-]{6,}$/.test(t)) return "";
+  return t;
+};
+const display = (u: Member) => safeName(u.name) || safeName(u.fullname) || safeName(u.username) || "Membre BIMNEXT";
+const account = (u: Member) => (u.accountNumber ? `Compte BIMNEXT · ${u.accountNumber}` : "");
 
 export default function TransfertScreen() {
   const th = useTh();
@@ -31,7 +39,12 @@ export default function TransfertScreen() {
 
   useEffect(() => { AsyncStorage.getItem("userId").then(setUserId); }, []);
   useEffect(() => { const t = setTimeout(() => setDebounced(query.trim()), 350); return () => clearTimeout(t); }, [query]);
-  const { data: usersData, isFetching } = useGetAllUsersQuery({ paginate: false, search: debounced }, { skip: debounced.length < 2 });
+  // Recherche dédiée (nom / n° de compte, réponse limitée au nom + n° de compte).
+  // Repli sur l'ancienne liste tant que le serveur n'a pas la nouvelle route.
+  const members = useSearchMembersQuery(debounced, { skip: debounced.length < 2 });
+  const legacy = useGetAllUsersQuery({ paginate: false, search: debounced }, { skip: debounced.length < 2 || !members.isError });
+  const usersData: any = members.isError ? legacy.data : members.data;
+  const isFetching = members.isFetching || legacy.isFetching;
   const { data: me } = useGetUserByIdQuery(userId!, { skip: !userId });
   const results: Member[] = ((usersData?.data ?? usersData ?? []) as Member[]).filter((u) => String(u.id) !== String(userId)).slice(0, 6);
 
@@ -85,9 +98,12 @@ export default function TransfertScreen() {
           <SectionLabel style={{ marginTop: 20, marginBottom: 8 }}>DESTINATAIRE</SectionLabel>
           {selected ? (
             <Appear kind="rise">
-              <Glass a={0.16} b={0.24} radius={18} style={{ height: 56, flexDirection: "row", alignItems: "center", gap: 12, paddingLeft: 6, paddingRight: 8 }}>
+              <Glass a={0.16} b={0.24} radius={18} style={{ height: 60, flexDirection: "row", alignItems: "center", gap: 12, paddingLeft: 6, paddingRight: 8 }}>
                 <Ink size={44} icon="user" iconSize={20} />
-                <T w="bold" size={16} numberOfLines={1} style={{ flex: 1 }}>{display(selected) || "Membre BIMNEXT"}</T>
+                <View style={{ flex: 1 }}>
+                  <T w="bold" size={16} numberOfLines={1}>{display(selected)}</T>
+                  {!!account(selected) && <T size={12} color={th.muted} numberOfLines={1}>{account(selected)}</T>}
+                </View>
                 <PressScale onPress={() => setSelected(null)} accessibilityLabel="Changer de destinataire"
                   style={{ width: 40, height: 40, borderRadius: 20, alignItems: "center", justifyContent: "center", backgroundColor: th.glass(0.16) }}>
                   <BimIcon name="close" size={16} color={th.fg} strokeWidth={2.2} />
@@ -96,7 +112,7 @@ export default function TransfertScreen() {
             </Appear>
           ) : (
             <>
-              <TextField id="tr-dest" label="Destinataire" hideLabel icon="search" value={query} onChange={setQuery} placeholder="Nom ou numéro d'un membre" />
+              <TextField id="tr-dest" label="Destinataire" hideLabel icon="search" value={query} onChange={setQuery} placeholder="Nom ou n° de compte BIMNEXT" />
               {debounced.length >= 2 && (
                 <Glass a={0.12} b={0.2} radius={18} style={{ marginTop: 8, overflow: "hidden" }}>
                   {isFetching && results.length === 0 && <T size={14} color={th.muted} style={{ padding: 14 }}>Recherche…</T>}
@@ -107,7 +123,7 @@ export default function TransfertScreen() {
                       <Ink size={36} icon="user" iconSize={16} />
                       <View style={{ flex: 1 }}>
                         <T w="bold" size={15} numberOfLines={1}>{display(u)}</T>
-                        {!!u.telephone && <T size={12} color={th.muted}>{u.telephone}</T>}
+                        {!!account(u) && <T size={12} color={th.muted} numberOfLines={1}>{account(u)}</T>}
                       </View>
                     </PressScale>
                   ))}

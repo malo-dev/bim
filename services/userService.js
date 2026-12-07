@@ -43,6 +43,12 @@ export const userApi = createApi({
     }),
 
  
+    // Recherche d'un destinataire : le serveur ne renvoie que id, nom et n° de compte.
+    searchMembers: builder.query({
+      query: (q) => ({ url: "/auth/members/search", method: "GET", params: { q } }),
+      keepUnusedDataFor: 30,
+    }),
+
     getUserById: builder.query({
       query: (id) => ({
         url: `/auth/users/${id}`,
@@ -104,6 +110,7 @@ export const userApi = createApi({
 export const {
   useGetAllUsersQuery,
   useGetUserByIdQuery,
+  useSearchMembersQuery,
   useUpdateUserMutation,
   useDeleteAccountMutation,
   useToggleUserBlockMutation,

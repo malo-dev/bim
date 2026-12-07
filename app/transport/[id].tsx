@@ -453,6 +453,9 @@ export default function TaxiScreen() {
         style={{ position: "absolute", top: 0, left: 0, width: W, height: H }}
         dark={!th.light}
         status={status}
+        pickupLabel="Vous"
+        destLabel={ride?.destinationLat || destCoords ? "Arrivée" : null}
+        carLabel={found ? (ride?.chauffeur?.fullname || ride?.chauffeur?.user?.fullname || "Chauffeur") : null}
         pickupLat={num(ride?.pickupLat) ?? pickup?.lat}
         pickupLng={num(ride?.pickupLng) ?? pickup?.lng}
         destLat={num(ride?.destinationLat) ?? destCoords?.lat}
