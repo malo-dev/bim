@@ -51,7 +51,7 @@ export default function TaxiScreen() {
   const [suggest, setSuggest] = useState<{ placeId: string; description: string }[]>([]);
   const skipGeo = useRef(false);
   const [carIdx, setCarIdx] = useState(0);
-  const [estimate, setEstimate] = useState<{ distanceKm: number; tiers: { tier: string; price: number }[] } | null>(null);
+  const [estimate, setEstimate] = useState<{ distanceKm: number; approx?: boolean; tiers: { tier: string; price: number }[] } | null>(null);
   const [rideNumber, setRideNumber] = useState<string | null>(null);
   const [stars, setStars] = useState(0);
   // Chauffeur à qui l'offre a été envoyée, secondes restantes, message après un refus.
@@ -67,6 +67,10 @@ export default function TaxiScreen() {
   const { data: tiersData } = useGetTiersQuery(undefined);
   const tiers: Tier[] = (tiersData?.data ?? []).map((t: any) => ({ tierKey: t.tierKey, label: t.label, perKm: Number(t.perKm ?? 0), seats: Number(t.seats ?? 4), etaMin: t.etaMin, description: t.description }));
   const car = tiers[carIdx] ?? tiers[0];
+  // Nombre de passagers, borné aux places de la gamme choisie.
+  const [peopleRaw, setPeople] = useState(1);
+  const maxPeople = Math.max(1, car?.seats ?? 4);
+  const people = Math.min(Math.max(1, peopleRaw), maxPeople);
 
   const [estimateRide] = useEstimateRideMutation();
   const [requestRide, { isLoading: requesting }] = useRequestRideMutation();
@@ -253,7 +257,7 @@ export default function TaxiScreen() {
       const res: any = await requestRide({
         pickupAddress: "Ma position actuelle", destinationAddress: dest.trim(),
         pickupLat: pickup?.lat, pickupLng: pickup?.lng, destinationLat: destCoords?.lat, destinationLng: destCoords?.lng,
-        vehicleTier: car.tierKey, paymentMethod: "wallet", autoDispatch: true,
+        vehicleTier: car.tierKey, paymentMethod: "wallet", autoDispatch: true, passengers: people,
       }).unwrap();
       setOfferedTo(null); setOfferNote(null); setStars(0);
       setRideNumber(res.data.rideNumber);
@@ -415,14 +419,27 @@ export default function TaxiScreen() {
         <Glass a={0.1} b={0.18} radius={18} style={{ marginTop: 12, flexDirection: "row", alignItems: "center", gap: 10, paddingVertical: 12, paddingHorizontal: 14 }}>
           <BimIcon name="route" size={18} color={th.fg} />
           {est != null && km != null ? (
-            <><T size={14} style={{ flex: 1 }}>Course de {km} km estimée</T><T w="bold" size={14}>≈ {ec(est)} EC</T></>
+            <><View style={{ flex: 1 }}><T size={14}>Environ {km} km par la route</T><T size={11} color={th.muted}>Prix final selon les km réellement parcourus</T></View><T w="bold" size={14}>≈ {ec(est)} EC</T></>
           ) : <T size={14} style={{ flex: 1 }} color={th.muted}>Indique ta destination pour estimer le prix.</T>}
         </Glass>
       </View>
       <View style={{ position: "absolute", left: 0, right: 0, bottom: 0, paddingTop: 18, paddingHorizontal: 24, paddingBottom: 34 + insets.bottom, borderTopLeftRadius: 30, borderTopRightRadius: 30, backgroundColor: th.ink }}>
-        <View style={{ flexDirection: "row", alignItems: "baseline", justifyContent: "space-between", marginBottom: 14 }}>
-          <T size={14} color={th.onInkMuted}>Prix par kilomètre</T>
-          <T w="bold" size={24} color={th.onInk}>{ec(car.perKm)} EC <T size={14} color={th.onInkMuted}>/ km</T></T>
+        <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between", marginBottom: 14 }}>
+          <View>
+            <T size={14} color={th.onInkMuted}>Passagers</T>
+            <T size={12} color={th.onInkMuted} style={{ marginTop: 2 }}>{people >= maxPeople ? "Toute la voiture" : `${maxPeople} places max`}</T>
+          </View>
+          <View style={{ flexDirection: "row", alignItems: "center", gap: 14 }}>
+            <PressScale onPress={() => setPeople(Math.max(1, people - 1))} disabled={people <= 1} accessibilityLabel="Un passager de moins"
+              style={{ width: 44, height: 44, borderRadius: 22, alignItems: "center", justifyContent: "center", backgroundColor: th.glass(0.18), opacity: people <= 1 ? 0.4 : 1 }}>
+              <T w="bold" size={22} color={th.onInk}>−</T>
+            </PressScale>
+            <T w="bold" size={24} color={th.onInk} style={{ minWidth: 24, textAlign: "center" }}>{people}</T>
+            <PressScale onPress={() => setPeople(Math.min(maxPeople, people + 1))} disabled={people >= maxPeople} accessibilityLabel="Un passager de plus"
+              style={{ width: 44, height: 44, borderRadius: 22, alignItems: "center", justifyContent: "center", backgroundColor: th.glass(0.18), opacity: people >= maxPeople ? 0.4 : 1 }}>
+              <T w="bold" size={22} color={th.onInk}>+</T>
+            </PressScale>
+          </View>
         </View>
         <SlideButton variant="accent" loading={requesting} label={`Commander ${car.label}`} onDone={order} />
       </View>

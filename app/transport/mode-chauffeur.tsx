@@ -165,7 +165,7 @@ function Field({ label, C, s, ...props }: any) {
 
 type RideOffer = {
   rideNumber: string; pickupAddress: string; destinationAddress: string;
-  distanceKm: number; durationMin: number; estimatedFare: number; expiresInSec: number;
+  distanceKm: number; durationMin: number; estimatedFare: number; expiresInSec: number; passengers?: number;
 };
 
 /* ─── Profil existant : bascule en ligne / hors ligne + partage GPS ──────── */
@@ -309,7 +309,7 @@ function OnlineToggle({ C, s, chauffeur, onChanged }: { C: typeof LIGHT; s: any;
 
             <View style={s.offerFareRow}>
               <Text style={s.offerFare}>{Number(offer?.estimatedFare ?? 0).toFixed(2)} EC</Text>
-              <Text style={s.offerMeta}>{offer?.distanceKm} km · {offer?.durationMin} min</Text>
+              <Text style={s.offerMeta}>{offer?.distanceKm} km · {offer?.durationMin} min{offer?.passengers ? ` · ${offer.passengers} passager${offer.passengers > 1 ? "s" : ""}` : ""}</Text>
             </View>
 
             <View style={s.offerAddr}>

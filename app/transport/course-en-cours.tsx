@@ -225,7 +225,7 @@ export default function CourseEnCoursScreen() {
 
           <View style={s.fareCard}>
             <Text style={s.fareLabel}>
-              {liveTrip ? "Compteur en cours" : "Montant de la course"}
+              {liveTrip ? "Compteur en cours" : "Montant de la course"}{ride?.passengers ? ` · ${ride.passengers} passager${ride.passengers > 1 ? "s" : ""}` : ""}
             </Text>
             <View style={{ alignItems: "flex-end" }}>
               <Text style={s.fareVal}>{Number(liveTrip?.fare ?? ride?.estimatedFare ?? 0).toFixed(2)} EC</Text>
