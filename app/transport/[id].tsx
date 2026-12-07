@@ -305,7 +305,9 @@ export default function TaxiScreen() {
 
   const found = ["accepted", "arriving", "in_progress"].includes(status);
 
-  const est = priceOf(car?.tierKey);
+  // Le tarif (prise en charge + prix/km) est par personne.
+  const estOne = priceOf(car?.tierKey);
+  const est = estOne != null ? Math.round(estOne * people * 100) / 100 : undefined;
   const km = estimate?.distanceKm;
   const pad = { flexGrow: 1, paddingTop: 28 + insets.top, paddingHorizontal: 20, paddingBottom: 40 + insets.bottom };
 
@@ -363,7 +365,7 @@ export default function TaxiScreen() {
                   style={{ height: 176, borderRadius: 28, overflow: "hidden", backgroundColor: first ? th.accent : th.glassFill(0.14), borderWidth: 1, borderColor: th.glass(0.22), padding: 18, boxShadow: th.glassFx }}>
                   <T w="bold" size={22} color={ink}>{t.label}</T>
                   <T w="bold" size={18} color={ink} style={{ marginTop: 4 }}>{ec(t.perKm)} EC <T size={13} color={ink} style={{ opacity: 0.8 }}>/ km</T></T>
-                  <T size={13} color={ink} style={{ marginTop: 4, opacity: 0.8 }}>{t.seats} places{p != null ? ` · ≈ ${ec(p)} EC` : ""}</T>
+                  <T size={13} color={ink} style={{ marginTop: 4, opacity: 0.8 }}>{t.seats} places{p != null ? ` · ≈ ${ec(p)} EC / pers.` : ""}</T>
                   <View style={{ position: "absolute", left: 18, bottom: 16, height: 40, paddingHorizontal: 18, borderRadius: 20, justifyContent: "center", backgroundColor: first ? th.ink : th.accent }}>
                     <T w="bold" size={14} color={first ? th.onInk : th.onAccent}>Choisir</T>
                   </View>
@@ -419,7 +421,7 @@ export default function TaxiScreen() {
         <Glass a={0.1} b={0.18} radius={18} style={{ marginTop: 12, flexDirection: "row", alignItems: "center", gap: 10, paddingVertical: 12, paddingHorizontal: 14 }}>
           <BimIcon name="route" size={18} color={th.fg} />
           {est != null && km != null ? (
-            <><View style={{ flex: 1 }}><T size={14}>Environ {km} km par la route</T><T size={11} color={th.muted}>Prix final selon les km réellement parcourus</T></View><T w="bold" size={14}>≈ {ec(est)} EC</T></>
+            <><View style={{ flex: 1 }}><T size={14}>Environ {km} km par la route</T><T size={11} color={th.muted}>{people > 1 ? `${ec(estOne ?? 0)} EC × ${people} personnes · ` : ""}Prix final selon les km parcourus</T></View><T w="bold" size={14}>≈ {ec(est)} EC</T></>
           ) : <T size={14} style={{ flex: 1 }} color={th.muted}>Indique ta destination pour estimer le prix.</T>}
         </Glass>
       </View>
@@ -427,7 +429,7 @@ export default function TaxiScreen() {
         <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between", marginBottom: 14 }}>
           <View>
             <T size={14} color={th.onInkMuted}>Passagers</T>
-            <T size={12} color={th.onInkMuted} style={{ marginTop: 2 }}>{people >= maxPeople ? "Toute la voiture" : `${maxPeople} places max`}</T>
+            <T size={12} color={th.onInkMuted} style={{ marginTop: 2 }}>{`${ec(car.perKm)} EC / km par personne`}</T>
           </View>
           <View style={{ flexDirection: "row", alignItems: "center", gap: 14 }}>
             <PressScale onPress={() => setPeople(Math.max(1, people - 1))} disabled={people <= 1} accessibilityLabel="Un passager de moins"
