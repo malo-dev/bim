@@ -1,0 +1,23 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+  <uses-permission android:name="android.permission.NFC" />
+  <!-- NFC facultatif : l'app reste installable sur les téléphones sans puce NFC. -->
+  <uses-feature android:name="android.hardware.nfc" android:required="false" />
+  <uses-feature android:name="android.hardware.nfc.hce" android:required="false" />
+
+  <application>
+    <!-- Le téléphone qui reçoit se comporte comme une carte sans contact :
+         il ne répond qu'à l'identifiant BimPay, et seulement quand l'écran
+         « Recevoir » a déposé des informations à transmettre. -->
+    <service
+      android:name="expo.modules.bimnfc.BimHceService"
+      android:exported="true"
+      android:permission="android.permission.BIND_NFC_SERVICE">
+      <intent-filter>
+        <action android:name="android.nfc.cardemulation.action.HOST_APDU_SERVICE" />
+      </intent-filter>
+      <meta-data
+        android:name="android.nfc.cardemulation.host_apdu_service"
+        android:resource="@xml/bim_apdu_service" />
+    </service>
+  </application>
+</manifest>

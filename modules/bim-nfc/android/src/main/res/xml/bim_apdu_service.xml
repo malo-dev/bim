@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<host-apdu-service xmlns:android="http://schemas.android.com/apk/res/android"
+  android:description="@string/bim_nfc_service_description"
+  android:requireDeviceUnlock="false">
+  <aid-group
+    android:category="other"
+    android:description="@string/bim_nfc_aid_description">
+    <!-- Identifiant propriétaire (préfixe F0) : « BIMPAY » en ASCII. -->
+    <aid-filter android:name="F042494D504159" />
+  </aid-group>
+</host-apdu-service>

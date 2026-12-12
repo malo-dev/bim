@@ -22,6 +22,20 @@
           "GRADLE_OPTS": "-Dorg.gradle.jvmargs=\"-Xmx3g -XX:MaxMetaspaceSize=1g -XX:+HeapDumpOnOutOfMemoryError -Dfile.encoding=UTF-8\" -Dorg.gradle.parallel=false -Dorg.gradle.workers.max=1 -Dorg.gradle.daemon=false -Dkotlin.compiler.execution.strategy=in-process"
         }
       }
+    },
+    "test-apk": {
+      "extends": "production",
+      "distribution": "internal",
+      "channel": "preview",
+      "autoIncrement": false,
+      "environment": "production",
+      "android": {
+        "resourceClass": "medium",
+        "env": {
+          "GRADLE_OPTS": "-Dorg.gradle.jvmargs=\"-Xmx3g -XX:MaxMetaspaceSize=1g -XX:+HeapDumpOnOutOfMemoryError -Dfile.encoding=UTF-8\" -Dorg.gradle.parallel=false -Dorg.gradle.workers.max=1 -Dorg.gradle.daemon=false -Dkotlin.compiler.execution.strategy=in-process"
+        },
+        "buildType": "apk"
+      }
     }
   },
   "submit": {

@@ -15,6 +15,7 @@ import { AmountChips, Breath, Ink, PillButton, PressScale, RoundButton, ScanLine
 import { useCreateTransfertMutation } from "@/services/tsxService";
 import { useGetUserByIdQuery } from "@/services/userService";
 import { normalizeDecimal } from "@/utils/normalizeDecimal.util";
+import { nfcCanRead, nfcOnPayload, nfcStartReading, nfcStopReading } from "@/modules/bim-nfc";
 
 const FRAME = 280;
 
@@ -76,6 +77,18 @@ export default function ScanScreen() {
     setTimeout(() => setScanned(false), 1500);
   };
 
+  // Sans contact (Android ↔ Android) : approcher ce téléphone de celui qui
+  // reçoit donne les mêmes informations qu'un QR scanné.
+  const [canTap] = useState(() => nfcCanRead());
+  const onScanRef = useRef(onScan);
+  useEffect(() => { onScanRef.current = onScan; });
+  useEffect(() => {
+    if (!focused || !canTap || target) return;
+    if (!nfcStartReading()) return;
+    const sub = nfcOnPayload((data) => onScanRef.current({ data }));
+    return () => { sub.remove(); nfcStopReading(); };
+  }, [focused, canTap, target]);
+
   const pay = async () => {
     const amt = Number(normalizeDecimal(amount));
     if (!amt || amt <= 0 || !target || !userId) { Alert.alert("Montant", "Entre un montant supérieur à 0."); return; }
@@ -125,7 +138,7 @@ export default function ScanScreen() {
       <View style={{ position: "absolute", top: 512 + insets.top * 0.5, left: 0, right: 0, alignItems: "center" }}>
         <View style={{ flexDirection: "row", alignItems: "center", gap: 10, paddingVertical: 12, paddingHorizontal: 18, borderRadius: 24, backgroundColor: "rgba(255,255,255,0.14)", borderWidth: 1, borderColor: "rgba(255,255,255,0.2)" }}>
           <BimIcon name="qr" size={18} color="#FFFFFF" />
-          <T size={14} color="#FFFFFF">Place le QR code dans le cadre</T>
+          <T size={14} color="#FFFFFF">{canTap ? "Scanne le QR ou rapproche les téléphones" : "Place le QR code dans le cadre"}</T>
         </View>
         <T size={14} color="#C9CED5" style={{ marginTop: 16, marginHorizontal: 40, textAlign: "center", lineHeight: 21 }}>
           {permission && !permission.granted

@@ -5,7 +5,8 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useRouter } from "expo-router";
 import React, { useEffect, useState } from "react";
-import { ActivityIndicator, ScrollView, TextInput, Vibration, View } from "react-native";
+import { ActivityIndicator, AppState, ScrollView, TextInput, Vibration, View } from "react-native";
+import { nfcCanEmit, nfcIsOff, nfcOnRead, nfcStartEmitting, nfcStopEmitting } from "@/modules/bim-nfc";
 import { getSocket } from "@/services/socketService";
 import { normalizeDecimal } from "@/utils/normalizeDecimal.util";
 import QRCode from "react-native-qrcode-svg";
@@ -28,6 +29,20 @@ export default function MonQrScreen() {
   const [amount, setAmount] = useState("");
   const asked = Number(normalizeDecimal(amount || "0")) || 0;
   const value = user ? JSON.stringify({ userId: user.id, accountNumber: user.accountNumber, ...(asked > 0 ? { amount: asked } : {}) }) : null;
+
+  // Sans contact (Android ↔ Android) : tant que cet écran est ouvert et l'app au
+  // premier plan, le téléphone transmet les mêmes informations que le QR au
+  // téléphone qui s'en approche.
+  const [canTap] = useState(() => nfcCanEmit());
+  const [nfcOff] = useState(() => nfcIsOff());
+  useEffect(() => {
+    if (!value || !canTap) return;
+    const apply = (state?: string | null) => { if (state === "active") nfcStartEmitting(value); else nfcStopEmitting(); };
+    apply(AppState.currentState);
+    const sub = AppState.addEventListener("change", apply);
+    const read = nfcOnRead(() => Vibration.vibrate(40));
+    return () => { sub.remove(); read.remove(); nfcStopEmitting(); };
+  }, [value, canTap]);
 
   // Confirmation en direct quand l'argent arrive (événement envoyé par le serveur au destinataire).
   const [received, setReceived] = useState<string | null>(null);
@@ -84,6 +99,15 @@ export default function MonQrScreen() {
               : "Fais scanner ce code avec l'app BIMNEXT pour recevoir un paiement ou un transfert."}
           </T>
         </Appear>
+
+        {(canTap || nfcOff) && (
+          <Appear kind="rise" delay={280}>
+            <View style={{ marginTop: 16, flexDirection: "row", alignItems: "center", gap: 8, paddingVertical: 9, paddingHorizontal: 14, borderRadius: 999, backgroundColor: th.glassFill(0.16), borderWidth: 1, borderColor: th.glass(0.22) }}>
+              <BimIcon name="qr" size={15} color={th.fg} strokeWidth={2} />
+              <T size={13}>{canTap ? "Android : rapproche les deux téléphones, dos à dos" : "Active le NFC dans les réglages pour payer sans contact"}</T>
+            </View>
+          </Appear>
+        )}
 
         <Appear kind="rise" delay={300} style={{ alignSelf: "stretch", marginTop: 22 }}>
           <SectionLabel>MONTANT À RECEVOIR (FACULTATIF)</SectionLabel>

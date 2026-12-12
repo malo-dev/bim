@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="bim_nfc_service_description">BimPay</string>
+  <string name="bim_nfc_aid_description">Paiement BimPay sans contact</string>
+</resources>

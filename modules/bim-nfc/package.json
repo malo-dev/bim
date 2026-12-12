@@ -1,0 +1,7 @@
+{
+  "name": "bim-nfc",
+  "version": "1.0.0",
+  "private": true,
+  "description": "BimPay sans contact (Android) : émission HCE et lecture NFC des informations de paiement.",
+  "main": "index.ts"
+}
