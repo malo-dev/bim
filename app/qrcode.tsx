@@ -6,7 +6,7 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useRouter } from "expo-router";
 import React, { useEffect, useState } from "react";
 import { ActivityIndicator, AppState, ScrollView, TextInput, Vibration, View } from "react-native";
-import { nfcCanEmit, nfcIsOff, nfcOnRead, nfcStartEmitting, nfcStopEmitting } from "@/modules/bim-nfc";
+import { nearbyAvailable, nearbyStartAdvertising, nearbyStopAdvertising, nfcCanEmit, nfcIsOff, nfcOnRead, nfcStartEmitting, nfcStopEmitting } from "@/modules/bim-nfc";
 import { getSocket } from "@/services/socketService";
 import { normalizeDecimal } from "@/utils/normalizeDecimal.util";
 import QRCode from "react-native-qrcode-svg";
@@ -43,6 +43,19 @@ export default function MonQrScreen() {
     const read = nfcOnRead(() => Vibration.vibrate(40));
     return () => { sub.remove(); read.remove(); nfcStopEmitting(); };
   }, [value, canTap]);
+
+  // À proximité (iPhone ↔ iPhone) : tant que cet écran est ouvert, l'iPhone
+  // annonce les mêmes informations que le QR aux iPhone voisins qui ont ouvert
+  // le scanner BimPay.
+  const [canNearby] = useState(() => nearbyAvailable());
+  const myName = user?.fullname || (user?.username && !String(user.username).startsWith("quick_") ? user.username : "") || "Membre BIMNEXT";
+  useEffect(() => {
+    if (!value || !canNearby) return;
+    const apply = (state?: string | null) => { if (state === "active") nearbyStartAdvertising(myName, value); else nearbyStopAdvertising(); };
+    apply(AppState.currentState);
+    const sub = AppState.addEventListener("change", apply);
+    return () => { sub.remove(); nearbyStopAdvertising(); };
+  }, [value, canNearby, myName]);
 
   // Confirmation en direct quand l'argent arrive (événement envoyé par le serveur au destinataire).
   const [received, setReceived] = useState<string | null>(null);
@@ -100,11 +113,11 @@ export default function MonQrScreen() {
           </T>
         </Appear>
 
-        {(canTap || nfcOff) && (
+        {(canTap || nfcOff || canNearby) && (
           <Appear kind="rise" delay={280}>
             <View style={{ marginTop: 16, flexDirection: "row", alignItems: "center", gap: 8, paddingVertical: 9, paddingHorizontal: 14, borderRadius: 999, backgroundColor: th.glassFill(0.16), borderWidth: 1, borderColor: th.glass(0.22) }}>
               <BimIcon name="qr" size={15} color={th.fg} strokeWidth={2} />
-              <T size={13}>{canTap ? "Android : rapproche les deux téléphones, dos à dos" : "Active le NFC dans les réglages pour payer sans contact"}</T>
+              <T size={13}>{canNearby ? "Visible par les iPhone à côté de toi (scanner BimPay)" : canTap ? "Android : rapproche les deux téléphones, dos à dos" : "Active le NFC dans les réglages pour payer sans contact"}</T>
             </View>
           </Appear>
         )}

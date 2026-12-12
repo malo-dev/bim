@@ -2,7 +2,7 @@
   "expo": {
     "name": "BimNext",
     "slug": "frontend",
-    "version": "1.0.7",
+    "version": "1.0.8",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
     "scheme": "bimnext",
@@ -25,7 +25,13 @@
         "NSUserNotificationsUsageDescription": "BIM vous envoie des notifications pour vous informer de vos transactions, paiements et mises à jour importantes.",
         "NSMicrophoneUsageDescription": "BIM utilise le microphone pour la navigation vocale.",
         "NSSpeechRecognitionUsageDescription": "BIM utilise la reconnaissance vocale pour naviguer dans l'application.",
-        "ITSAppUsesNonExemptEncryption": false
+        "ITSAppUsesNonExemptEncryption": false,
+        "NSLocalNetworkUsageDescription": "BIM utilise le réseau local pour trouver les membres à proximité et leur payer sans scanner de QR code (BimPay).",
+        "NSBonjourServices": [
+          "_bimpay._tcp",
+          "_bimpay._udp"
+        ],
+        "NSBluetoothAlwaysUsageDescription": "BIM utilise le Bluetooth pour trouver les membres à proximité et leur payer sans scanner de QR code (BimPay)."
       }
     },
     "android": {

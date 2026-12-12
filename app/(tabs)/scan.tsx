@@ -15,7 +15,7 @@ import { AmountChips, Breath, Ink, PillButton, PressScale, RoundButton, ScanLine
 import { useCreateTransfertMutation } from "@/services/tsxService";
 import { useGetUserByIdQuery } from "@/services/userService";
 import { normalizeDecimal } from "@/utils/normalizeDecimal.util";
-import { nfcCanRead, nfcOnPayload, nfcStartReading, nfcStopReading } from "@/modules/bim-nfc";
+import { type NearbyPeer, nearbyAvailable, nearbyOnFound, nearbyOnLost, nearbyStartBrowsing, nearbyStopBrowsing, nfcCanRead, nfcOnPayload, nfcStartReading, nfcStopReading } from "@/modules/bim-nfc";
 
 const FRAME = 280;
 
@@ -89,6 +89,19 @@ export default function ScanScreen() {
     return () => { sub.remove(); nfcStopReading(); };
   }, [focused, canTap, target]);
 
+  // À proximité (iPhone ↔ iPhone) : liste des membres qui ont ouvert
+  // « BimPay · Recevoir » juste à côté. Le payeur choisit la bonne personne.
+  const [canNearby] = useState(() => nearbyAvailable());
+  const [peers, setPeers] = useState<NearbyPeer[]>([]);
+  useEffect(() => {
+    if (!focused || !canNearby || target) return;
+    const found = nearbyOnFound((p) => setPeers((list) => [...list.filter((x) => x.id !== p.id), p].slice(-4)));
+    const lost = nearbyOnLost((id) => setPeers((list) => list.filter((x) => x.id !== id)));
+    nearbyStartBrowsing();
+    return () => { found.remove(); lost.remove(); nearbyStopBrowsing(); setPeers([]); };
+  }, [focused, canNearby, target]);
+  const peerAmount = (p: NearbyPeer) => { try { const a = Number(JSON.parse(p.data)?.amount); return a > 0 ? a : null; } catch { return null; } };
+
   const pay = async () => {
     const amt = Number(normalizeDecimal(amount));
     if (!amt || amt <= 0 || !target || !userId) { Alert.alert("Montant", "Entre un montant supérieur à 0."); return; }
@@ -149,6 +162,20 @@ export default function ScanScreen() {
           <PillButton label="Autoriser la caméra" variant="accent" onPress={requestPermission} style={{ marginTop: 14, paddingHorizontal: 24 }} />
         )}
       </View>
+
+      {peers.length > 0 && !target && (
+        <View style={{ position: "absolute", left: 24, right: 24, bottom: 118 + insets.bottom, gap: 8 }}>
+          <T size={12} color="#C9CED5" style={{ letterSpacing: 1 }}>À CÔTÉ DE TOI</T>
+          {peers.map((p) => (
+            <PressScale key={p.id} onPress={() => onScan({ data: p.data })} accessibilityLabel={`Payer ${p.name}`}
+              style={{ height: 52, borderRadius: 26, backgroundColor: "rgba(255,255,255,0.16)", borderWidth: 1, borderColor: "rgba(255,255,255,0.22)", flexDirection: "row", alignItems: "center", gap: 12, paddingLeft: 6, paddingRight: 18 }}>
+              <Ink size={40} icon="user" iconSize={18} />
+              <T w="bold" size={15} color="#FFFFFF" numberOfLines={1} style={{ flex: 1 }}>{p.name || "Membre BIMNEXT"}</T>
+              {peerAmount(p) != null && <T w="bold" size={14} color="#FFFFFF">{ec(peerAmount(p)!)} EC</T>}
+            </PressScale>
+          ))}
+        </View>
+      )}
 
       <View style={{ position: "absolute", left: 24, right: 24, bottom: 44 + insets.bottom }}>
         <PressScale onPress={() => router.push("/qrcode" as any)} accessibilityLabel="Afficher mon QR Code"

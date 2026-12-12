@@ -42,3 +42,27 @@ export const nfcOnPayload = (cb: (data: string) => void): Subscription =>
 /** Le téléphone du payeur vient de lire nos informations. */
 export const nfcOnRead = (cb: () => void): Subscription =>
   native ? safe(() => native.addListener("onPayloadRead", () => cb()), noop) : noop;
+
+/* BimPay à proximité (iPhone ↔ iPhone, Bluetooth / Wi-Fi, sans internet).
+ * Même principe que ci-dessus : absent d'un build → fonctions sans effet. */
+type NearbyNative = {
+  startAdvertising: (name: string, payload: string) => boolean;
+  stopAdvertising: () => void;
+  startBrowsing: () => boolean;
+  stopBrowsing: () => void;
+  addListener: (event: string, cb: (e: any) => void) => Subscription;
+};
+export type NearbyPeer = { id: string; name: string; data: string };
+
+const nearby: NearbyNative | null = Platform.OS === "ios" ? requireOptionalNativeModule<NearbyNative>("BimNearby") : null;
+
+/** Cet iPhone embarque le paiement à proximité. */
+export const nearbyAvailable = () => !!nearby;
+export const nearbyStartAdvertising = (name: string, payload: string) => !!nearby && safe(() => nearby.startAdvertising(name, payload), false);
+export const nearbyStopAdvertising = () => { if (nearby) safe(() => nearby.stopAdvertising(), undefined); };
+export const nearbyStartBrowsing = () => !!nearby && safe(() => nearby.startBrowsing(), false);
+export const nearbyStopBrowsing = () => { if (nearby) safe(() => nearby.stopBrowsing(), undefined); };
+export const nearbyOnFound = (cb: (peer: NearbyPeer) => void): Subscription =>
+  nearby ? safe(() => nearby.addListener("onPeerFound", (e) => { if (e?.id && typeof e?.data === "string") cb({ id: String(e.id), name: String(e.name ?? ""), data: e.data }); }), noop) : noop;
+export const nearbyOnLost = (cb: (id: string) => void): Subscription =>
+  nearby ? safe(() => nearby.addListener("onPeerLost", (e) => { if (e?.id) cb(String(e.id)); }), noop) : noop;
