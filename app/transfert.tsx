@@ -18,7 +18,7 @@ import { normalizeDecimal } from "@/utils/normalizeDecimal.util";
 type Member = { id: string | number; name?: string | null; username?: string | null; fullname?: string | null; accountNumber?: string | null };
 const safeName = (v?: string | null) => {
   const t = String(v ?? "").trim();
-  if (!t || t.startsWith("quick_") || t.includes("@") || /^[+ds().-]{6,}$/.test(t)) return "";
+  if (!t || t.startsWith("quick_") || t.includes("@") || /^[+\d\s().-]{6,}$/.test(t)) return "";
   return t;
 };
 const display = (u: Member) => safeName(u.name) || safeName(u.fullname) || safeName(u.username) || "Membre BIMNEXT";

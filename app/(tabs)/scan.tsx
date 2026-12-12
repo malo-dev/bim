@@ -34,7 +34,7 @@ export default function ScanScreen() {
   const [permission, requestPermission] = useCameraPermissions();
   const [torch, setTorch] = useState(false);
   const [scanned, setScanned] = useState(false);
-  const [target, setTarget] = useState<{ userId: string; accountNumber?: string } | null>(null);
+  const [target, setTarget] = useState<{ userId: string; accountNumber?: string; asked?: number } | null>(null);
   const [amount, setAmount] = useState("10");
   const [phase, setPhase] = useState<"idle" | "proc" | "done">("idle");
   const [userId, setUserId] = useState<string | null>(null);
@@ -46,8 +46,9 @@ export default function ScanScreen() {
   useEffect(() => { if (!focused) setTorch(false); }, [focused]);
 
   const { data: dest } = useGetUserByIdQuery(target?.userId as any, { skip: !target?.userId });
-  const destName = dest?.username && !String(dest.username).startsWith("quick_") ? dest.username
-    : target?.accountNumber ? `Membre ${target.accountNumber}` : "Membre BIMNEXT";
+  const destName = dest?.fullname ? dest.fullname
+    : dest?.username && !String(dest.username).startsWith("quick_") ? dest.username : "Membre BIMNEXT";
+  const destAccount = dest?.accountNumber ?? target?.accountNumber;
 
   const reset = () => {
     Animated.timing(sheet, { toValue: 0, duration: 220, useNativeDriver: true }).start(() => {
@@ -62,7 +63,11 @@ export default function ScanScreen() {
     try {
       const parsed = JSON.parse(data);
       if (parsed?.userId && String(parsed.userId) !== String(userId)) {
-        setTarget({ userId: String(parsed.userId), accountNumber: parsed.accountNumber });
+        // BimPay : le QR peut porter le montant demandé par celui qui reçoit.
+        const asked = Number(parsed.amount);
+        const hasAsked = Number.isFinite(asked) && asked > 0;
+        if (hasAsked) setAmount(String(asked));
+        setTarget({ userId: String(parsed.userId), accountNumber: parsed.accountNumber ? String(parsed.accountNumber) : undefined, asked: hasAsked ? asked : undefined });
         sheet.setValue(0);
         Animated.spring(sheet, { toValue: 1, friction: 8, tension: 70, useNativeDriver: true }).start();
         return;
@@ -103,7 +108,7 @@ export default function ScanScreen() {
           style={{ width: 46, height: 46, borderRadius: 23, backgroundColor: "rgba(255,255,255,0.16)", borderWidth: 1, borderColor: "rgba(255,255,255,0.2)", alignItems: "center", justifyContent: "center" }}>
           <BimIcon name="back" size={20} color="#FFFFFF" />
         </PressScale>
-        <T w="bold" size={17} color="#FFFFFF">Scanner un QR BIMNEXT</T>
+        <T w="bold" size={17} color="#FFFFFF">BimPay · Scanner</T>
         <PressScale onPress={() => setTorch((t) => !t)} accessibilityLabel={torch ? "Éteindre la lampe torche" : "Allumer la lampe torche"}
           style={{ width: 46, height: 46, borderRadius: 23, backgroundColor: torch ? th.accent : "rgba(255,255,255,0.16)", borderWidth: 1, borderColor: "rgba(255,255,255,0.2)", alignItems: "center", justifyContent: "center" }}>
           <BimIcon name="flash" size={20} color={torch ? th.onAccent : "#FFFFFF"} />
@@ -125,7 +130,7 @@ export default function ScanScreen() {
         <T size={14} color="#C9CED5" style={{ marginTop: 16, marginHorizontal: 40, textAlign: "center", lineHeight: 21 }}>
           {permission && !permission.granted
             ? "Autorise l'accès à la caméra pour scanner les QR codes BIMNEXT."
-            : "Scanne le QR d'un client ou d'un partenaire (Citadelle, TRILEX…) pour payer ou encaisser."}
+            : "Scanne le QR d'un membre ou d'un partenaire pour payer ou transférer, entre Android et iPhone."}
         </T>
         {permission && !permission.granted && (
           <PillButton label="Autoriser la caméra" variant="accent" onPress={requestPermission} style={{ marginTop: 14, paddingHorizontal: 24 }} />
@@ -153,9 +158,10 @@ export default function ScanScreen() {
                 <View style={{ flex: 1 }}>
                   <T size={13} color={th.muted}>Payer</T>
                   <T w="bold" size={18} numberOfLines={1}>{destName}</T>
+                  {!!destAccount && <T size={12} color={th.muted} numberOfLines={1}>Compte BIMNEXT · {destAccount}</T>}
                 </View>
               </View>
-              <T size={13} color={th.muted} style={{ marginTop: 20, letterSpacing: 1 }}>MONTANT</T>
+              <T size={13} color={th.muted} style={{ marginTop: 20, letterSpacing: 1 }}>{target?.asked ? "MONTANT DEMANDÉ" : "MONTANT"}</T>
               <View style={{ marginTop: 6, flexDirection: "row", alignItems: "baseline", gap: 10 }}>
                 <T w="light" size={20}>EC</T>
                 <TextInput value={amount} onChangeText={(v) => setAmount(v.replace(/[^\d.,]/g, ""))} keyboardType="decimal-pad" accessibilityLabel="Montant à payer"
