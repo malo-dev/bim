@@ -473,7 +473,7 @@ export default function TaxiScreen() {
         dark={!th.light}
         status={status}
         pickupLabel="Vous"
-        destLabel={ride?.destinationLat || destCoords ? "Arrivée" : null}
+        destLabel={ride?.destinationLat || destCoords ? (String(ride?.destinationAddress || dest || "").split(",")[0].trim().slice(0, 30) || "Arrivée") : null}
         carLabel={found ? (ride?.chauffeur?.fullname || ride?.chauffeur?.user?.fullname || "Chauffeur") : null}
         pickupLat={num(ride?.pickupLat) ?? pickup?.lat}
         pickupLng={num(ride?.pickupLng) ?? pickup?.lng}
