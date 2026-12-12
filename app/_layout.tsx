@@ -1,5 +1,6 @@
 import "@/i18n";
 import UpdateButton from "@/components/UpdateButton";
+import NotificationRouter from "@/components/NotificationRouter";
 import React from "react";
 import { DarkTheme, DefaultTheme, ThemeProvider, Stack, useRouter } from "expo-router";
 import { StatusBar } from "expo-status-bar";
@@ -308,6 +309,7 @@ export default function RootLayout() {
               <StatusBar style={isDark ? "light" : "dark"} />
               {/* « Mettre à jour l'app » : visible sur tous les écrans (connexion comprise) dès qu'une version est publiée */}
               <UpdateButton />
+              <NotificationRouter />
 
               {/* Écran de reprise — logo + dégradé, 800ms puis fondu */}
               {showResume && (

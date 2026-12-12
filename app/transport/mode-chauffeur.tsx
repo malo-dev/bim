@@ -174,7 +174,7 @@ function OnlineToggle({ C, s, chauffeur, onChanged }: { C: typeof LIGHT; s: any;
   const [toggleOnline, { isLoading: toggling }] = useToggleOnlineMutation();
   const [acceptRide, { isLoading: accepting }] = useAcceptRideMutation();
   const [declineRide] = useDeclineRideMutation();
-  const { data: activeRideData, refetch: refetchActive } = useGetChauffeurActiveRideQuery(undefined);
+  const { data: activeRideData, refetch: refetchActive } = useGetChauffeurActiveRideQuery(undefined, { pollingInterval: 10000 });
   // Position partagée tant que le chauffeur est en ligne (suivi unique, voir le hook).
   const { error: gpsError } = useChauffeurTracking(!!chauffeur.isOnline);
   const [offer, setOffer] = useState<RideOffer | null>(null);
@@ -193,7 +193,7 @@ function OnlineToggle({ C, s, chauffeur, onChanged }: { C: typeof LIGHT; s: any;
   const { data: pendingOfferData } = useGetChauffeurPendingOfferQuery(undefined, { skip: !chauffeur.isOnline || !!offer, pollingInterval: 5000 });
   useEffect(() => {
     const p = pendingOfferData?.data;
-    if (p && !offer) { setOffer(p); setSecondsLeft(p.expiresInSec || 15); }
+    if (p && !offer) { setOffer(p); setSecondsLeft(p.expiresInSec || 30); }
   }, [pendingOfferData]);
 
   const isPending = chauffeur.status === "pending";
@@ -218,7 +218,7 @@ function OnlineToggle({ C, s, chauffeur, onChanged }: { C: typeof LIGHT; s: any;
     if (!socket) return;
     const onIncoming = (payload: RideOffer) => {
       setOffer(payload);
-      setSecondsLeft(payload.expiresInSec || 15);
+      setSecondsLeft(payload.expiresInSec || 30);
     };
     socket.on("ride:incoming", onIncoming);
     return () => { socket.off("ride:incoming", onIncoming); };
